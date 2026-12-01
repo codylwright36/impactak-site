@@ -6,12 +6,12 @@ permalink: /privacy/
 
 # ImpacTAK Privacy Policy
 
-_Last updated: November 27, 2026_
+_Last updated: December 1, 2026_
 
 ImpacTAK is made by Vaquero Technologies ("we"). This policy explains what the app does with your information.
 
 ## The short version
-- ImpacTAK has no user accounts or ads, and we do not sell your data. The optional Google Maps feature uses a Google software development kit (SDK) that collects data for analytics and to provide map features.
+- ImpacTAK has no user accounts or ads, and we do not sell your data. Purchases are handled by Apple; we never see your payment details. The optional Google Maps feature uses a Google software development kit (SDK) that collects data for analytics and to provide map features.
 - Your team hosts its own relay. You can send team content through that relay, a mesh radio or a direct connection. Online services also receive requests for features such as maps, weather and elevation.
 - Team messages, voice and positions are end-to-end encrypted when sent to an encrypted team.
 
@@ -45,6 +45,16 @@ To download maps, terrain, repeater and tower data, weather and firmware, the ap
 Google declares that it does not use any of these five categories for tracking. Its SDK disclosure does not specify what falls under “Other Data Types” or how long it keeps each category. [Google Maps SDK privacy manifest](https://github.com/googlemaps/ios-maps-sdk/blob/11.3.0/Maps/Resources/GoogleMapsResources/GoogleMaps.bundle/PrivacyInfo.xcprivacy)
 
 **Open-Meteo.** When the app requests a forecast from Open-Meteo’s free API, it rounds latitude and longitude to two decimal places. When it requests elevation, it rounds them to four. Open-Meteo says it may collect IP addresses for maintenance and abuse prevention. Its troubleshooting logs may contain the requested coordinates. Open-Meteo says it deletes these logs after 90 days. [Open-Meteo’s privacy policy, under “Free Non-Commercial API Service”](https://open-meteo.com/en/terms)
+
+**Weather radar and forecasts.** Radar images come from the Iowa Environmental Mesonet (Iowa State University), which receives the map area on screen. Forecasts and weather alerts come from the U.S. National Weather Service (api.weather.gov), which receives the map center rounded to four decimal places (about 11 m).
+
+**Live aircraft.** When Aircraft is on, the app requests nearby ADS-B traffic for the map center rounded to one decimal place (about 11 km) from the feed you choose: adsb.lol by default, or a receiver or internet feed you enter in Settings. The app only reads public aircraft broadcasts; it does not send your position to other aircraft or users.
+
+**Live cameras.** Camera images and video are loaded directly from the public agencies and sites that publish them, such as state departments of transportation, the National Park Service and USGS. Some cameras are YouTube streams, played through YouTube's embedded player, and Google's privacy policy applies to them. Each source receives a request for the camera you open, along with your IP address.
+
+**Notifications.** If you allow notifications, your team relay keeps this device's Apple push token. When a teammate posts, the relay asks the ImpacTAK push service (run by us on Cloudflare) to show an alert such as "New message from ALPHA2" with the team name. The push service and Apple receive the push token, the team name and that short label, but never message text, voice or locations. The push service does not store tokens or alerts.
+
+**In-app purchases.** Apple processes purchases and Restore Purchases through the App Store. The app checks with Apple which features you own. We do not receive your name, Apple Account or payment details.
 
 ## Your team’s relay
 
