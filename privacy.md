@@ -6,7 +6,7 @@ permalink: /privacy/
 
 # ImpacTAK Privacy Policy
 
-_Last updated: December 1, 2026_
+_Last updated: December 4, 2026_
 
 ImpacTAK is made by Vaquero Technologies ("we"). This policy explains what the app does with your information.
 
@@ -25,7 +25,11 @@ ImpacTAK is made by Vaquero Technologies ("we"). This policy explains what the a
 
 **Health data (heart rate, HRV, activity, oxygen saturation, body temperature).** Read only if you allow it, and shared only when you start a time-limited share with an encrypted team. Health data is never used for advertising and is not stored by us.
 
-**Bluetooth.** Used to connect radios, PTT buttons and weather meters that you choose.
+**Bluetooth.** Used to connect radios, PTT buttons, heart-rate monitors and weather meters that you choose.
+
+**Garmin watches.** If you set up the ImpacTAK Vitals watch app, the watch sends heart rate, SpO₂, stress, Body Battery, respiration and steps to ImpacTAK through Garmin Connect on your iPhone, using Garmin's Connect IQ software. Readings stay on your iPhone unless you share vitals with an encrypted team. An SOS from the watch is sent to your team like any other team SOS. Garmin's privacy policy applies to Garmin Connect.
+
+**Plate reader drive alerts.** If you turn on drive alerts, the app uses your location, including in the background while alerts are on, to warn you about mapped cameras ahead. Your position is checked on your iPhone against layers you downloaded and is not sent anywhere. Drive stats are kept only on your iPhone.
 
 **Messages, photos and files you send.** Sent to the recipients you choose. When you use an encrypted team, the content is encrypted on your device and can be read only by your team members (and any gateways your team owner approves, which the app shows you).
 
@@ -53,6 +57,8 @@ Google declares that it does not use any of these five categories for tracking. 
 **Live cameras.** Camera images and video are loaded directly from the public agencies and sites that publish them, such as state departments of transportation, the National Park Service and USGS. Some cameras are YouTube streams, played through YouTube's embedded player, and Google's privacy policy applies to them. Each source receives a request for the camera you open, along with your IP address.
 
 **Notifications.** If you allow notifications, your team relay keeps this device's Apple push token. When a teammate posts, the relay asks the ImpacTAK push service (run by us on Cloudflare) to show an alert such as "New message from ALPHA2" with the team name. The push service and Apple receive the push token, the team name and that short label, but never message text, voice or locations. The push service does not store tokens or alerts.
+
+**Map layers.** Emergency services, water, fuel, repeater and plate reader layers are downloaded a state at a time from the ImpacTAK content server (run by us). The server receives which state file you download, along with your IP address. It does not receive your location.
 
 **In-app purchases.** Apple processes purchases and Restore Purchases through the App Store. The app checks with Apple which features you own. We do not receive your name, Apple Account or payment details.
 

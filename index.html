@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImpacTAK · Team maps, push-to-talk and field tools that work without signal</title>
+<meta name="description" content="Offline maps, end-to-end encrypted team chat and push-to-talk, mesh radios, ballistics, live cameras, repeaters, team vitals and field layers for iPhone. Built to work with or without a cell signal.">
+<meta property="og:title" content="ImpacTAK">
+<meta property="og:description" content="Team maps, push-to-talk and field tools that work with or without signal.">
+<meta property="og:image" content="assets/screens/map-tools.jpg">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root { --bg: #0b0c0e; --panel: #15171b; --line: #262a30; --text: #eef0f3; --dim: #9aa1ab; --accent: #ff8a1f; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header.top { position: sticky; top: 0; z-index: 10; background: rgba(11,12,14,.86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 14px; height: 60px; }
+  header.top img { width: 32px; height: 32px; border-radius: 8px; }
+  header.top strong { font-size: 18px; letter-spacing: .02em; }
+  header.top nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
+  header.top nav a { color: var(--dim); }
+  header.top nav a:hover { color: var(--text); text-decoration: none; }
+  .hero { padding-top: 72px; padding-bottom: 40px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -.02em; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.lead { font-size: 20px; color: var(--dim); margin: 0 0 28px; max-width: 34em; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .button { display: inline-block; padding: 13px 22px; border-radius: 12px; background: var(--accent); color: #111; font-weight: 650; }
+  .button:hover { text-decoration: none; filter: brightness(1.08); }
+  .button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .note { color: var(--dim); font-size: 14px; margin-top: 14px; }
+  .phone { width: 100%; max-width: 330px; justify-self: center; border-radius: 42px; border: 8px solid #1d2026; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px #2c3038; }
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 10px; letter-spacing: -.01em; }
+  section p.sub { color: var(--dim); margin: 0 0 36px; max-width: 44em; font-size: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; }
+  .card p { margin: 0; color: var(--dim); font-size: 15.5px; }
+  .card .tag { display: inline-block; font-size: 12px; font-weight: 650; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .feature.flip .shot { order: -1; }
+  .feature ul { margin: 0; padding-left: 20px; color: var(--dim); }
+  .feature li { margin: 6px 0; }
+  .feature li b { color: var(--text); font-weight: 600; }
+  .shot { width: 100%; max-width: 300px; justify-self: center; border-radius: 34px; border: 7px solid #1d2026; box-shadow: 0 20px 60px rgba(0,0,0,.55); }
+  .shots { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
+  .shots img { flex: 0 0 220px; width: 220px; border-radius: 26px; border: 6px solid #1d2026; scroll-snap-align: start; }
+  .price { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .price .card { text-align: center; }
+  .price .amount { font-size: 34px; font-weight: 700; margin: 6px 0; }
+  .price .card.best { border-color: var(--accent); }
+  .layers { columns: 2; column-gap: 36px; color: var(--dim); padding-left: 20px; margin: 0; }
+  .layers li { margin: 6px 0; break-inside: avoid; }
+  .layers b { color: var(--text); font-weight: 600; }
+  footer { border-top: 1px solid var(--line); padding: 36px 0 60px; color: var(--dim); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 28px; }
+  footer .legal { flex-basis: 100%; }
+  @media (max-width: 880px) {
+    .hero, .feature { grid-template-columns: 1fr; }
+    .feature.flip .shot { order: 0; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .price { grid-template-columns: 1fr 1fr; }
+    header.top nav a.hide-small { display: none; }
+  }
+  @media (max-width: 560px) {
+    .grid, .price { grid-template-columns: 1fr; }
+    .layers { columns: 1; }
+    .hero { padding-top: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="assets/icon.png" alt="">
+    <strong>ImpacTAK</strong>
+    <nav>
+      <a class="hide-small" href="#features">Features</a>
+      <a class="hide-small" href="#layers">Layers</a>
+      <a href="#pricing">Pricing</a>
+      <a href="support/">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Your team, your map and your shot. <em>With or without signal.</em></h1>
+      <p class="lead">ImpacTAK is a field app for iPhone: offline maps, end-to-end encrypted team chat and push-to-talk, mesh radios, ballistics, live cameras and the places you need when things go sideways. Built for hunters, search and rescue, ranchers, shooters and anyone whose team works where the bars run out.</p>
+      <div class="cta">
+        <a class="button" href="https://apps.apple.com/app/id6840101503">Get ImpacTAK for iPhone</a>
+        <a class="button ghost" href="#features">See what it does</a>
+      </div>
+      <p class="note">Free to download. Core maps, team chat and push-to-talk are included; extra layers and tools are optional.</p>
+    </div>
+    <img class="phone" src="assets/screens/map-tools.jpg" alt="ImpacTAK map tools: radar, forecast, aircraft, repeaters, cameras, drones, ballistics, direction finding, emergency, water, fuel and plate readers">
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>One screen for the whole team</h2>
+      <p class="sub">Everything works offline once it's on your phone. Your data stays on your devices and your team's own relay. No ads, no tracking.</p>
+      <div class="grid">
+        <div class="card"><span class="tag">Maps</span><h3>Offline maps</h3><p>Satellite, topo and street maps, whole states saved for no signal, MGRS grid, routes, phase lines, areas and offline turn-by-turn.</p></div>
+        <div class="card"><span class="tag">Team</span><h3>Encrypted chat and PTT</h3><p>End-to-end encrypted messages, voice and positions. Push-to-talk from the Lock Screen, Action Button or a hardware PTT button.</p></div>
+        <div class="card"><span class="tag">Radios</span><h3>Mesh radios</h3><p>Meshtastic and MeshCore over Bluetooth, TAK, APRS and LXMF, with live traffic on the map and mesh health alerts.</p></div>
+        <div class="card"><span class="tag">Shooting</span><h3>Ballistics</h3><p>G1/G7 solver with published bullet libraries, holds for targets placed on the map, and live wind from a Bluetooth weather meter.</p></div>
+        <div class="card"><span class="tag">Safety</span><h3>Team vitals and SOS</h3><p>Heart rate and readings from Apple Watch, Garmin watches and chest straps, shared with your team for a set time. SOS from phone or watch.</p></div>
+        <div class="card"><span class="tag">Awareness</span><h3>Weather, aircraft and drones</h3><p>Radar 24 hours back and ahead, ADS-B aircraft, Remote ID drones and thousands of live road and scenic cameras.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap feature">
+      <div>
+        <h2>Encrypted team chat and push-to-talk</h2>
+        <p class="sub">Your team, end to end encrypted, on your own relay, a mesh radio or a direct link.</p>
+        <ul>
+          <li><b>Push-to-talk</b> from the Lock Screen and Dynamic Island, the Action Button, Control Center or a Bluetooth PTT button.</li>
+          <li><b>Positions and trails</b> for everyone, geofence alerts and a warning when someone stops reporting.</li>
+          <li><b>Check-ins and SOS</b> that reach the team when it matters. Team alerts go only to your team; they don't call emergency services.</li>
+          <li><b>After-action replay</b> of where everyone went, exported as GPX.</li>
+        </ul>
+      </div>
+      <img class="shot" src="assets/screens/ptt.jpg" alt="Push-to-talk screen">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap feature flip">
+      <div>
+        <h2>Repeaters, programmed in a minute</h2>
+        <p class="sub">About 14,000 U.S. repeaters and linked nodes, downloaded by state for no signal.</p>
+        <ul>
+          <li><b>Colored by band</b> and grouped when you zoom out, with IRLP, AllStar, EchoLink and DMR network details.</li>
+          <li><b>Programming steps</b> for popular radios (Baofeng, Quansheng, BTECH, Yaesu, Kenwood, AnyTone, TYT and GMRS radios), filled in with the repeater's own numbers.</li>
+          <li><b>CHIRP files</b> for loading nearby repeaters from a computer.</li>
+          <li><b>Line of sight and coverage</b> from terrain, with FCC tower heights.</li>
+        </ul>
+      </div>
+      <img class="shot" src="assets/screens/repeaters.jpg" alt="Programming steps for a Baofeng UV-5R, filled in with a repeater's frequency, offset and tone">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap feature">
+      <div>
+        <h2>Live cameras, pointed the right way</h2>
+        <p class="sub">Thousands of state DOT, park and scenic cameras on the map, with live video where the agency publishes it.</p>
+        <ul>
+          <li><b>View cones</b> where a camera's view is known, and arrows for the traffic it watches.</li>
+          <li><b>Camera wall</b> for watching several at once, and snapshots you can pin to the map.</li>
+          <li><b>Oklahoma, Wyoming and 30+ states</b> placed on the map from the agencies' own data.</li>
+        </ul>
+      </div>
+      <img class="shot" src="assets/screens/cameras.jpg" alt="Oklahoma City road cameras on the map with view cones">
+    </div>
+  </section>
+
+  <section id="layers">
+    <div class="wrap">
+      <h2>Field layers, offline by state</h2>
+      <p class="sub">Public data, cleaned up and packed into small downloads for each state, so the nearest one is a tap away with no signal.</p>
+      <ul class="layers">
+        <li><b>Emergency services.</b> Hospitals with ER status, urgent care, fire, police, ambulance and pharmacies. The nearest ER is always free.</li>
+        <li><b>Water sources.</b> Springs, lakes, waterfalls, wells, dams and live USGS stream gauges, with a treatment guide and boil timer.</li>
+        <li><b>Fuel.</b> Gas with diesel, truck stops, marine fuel, propane, avgas and Jet A, E85, biodiesel and EV charging, plus a range and generator calculator.</li>
+        <li><b>Repeaters.</b> Every listed repeater in your state, with programming steps for your radio.</li>
+        <li><b>Plate readers.</b> Mapped license plate reader cameras from OpenStreetMap, which way they face, and optional drive alerts.</li>
+        <li><b>Mission maps.</b> Whole areas and road packs saved for offline navigation and rerouting.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>See it</h2>
+      <div class="shots">
+        <img src="assets/screens/ballistics.jpg" alt="Ballistics holds for targets on the map">
+        <img src="assets/screens/team-chat.jpg" alt="Encrypted team chat">
+        <img src="assets/screens/repeater-map.jpg" alt="Repeaters grouped by band on the map">
+        <img src="assets/screens/mesh.jpg" alt="Mesh radio traffic on the map">
+        <img src="assets/screens/night.jpg" alt="Red night mode">
+        <img src="assets/screens/map-tools.jpg" alt="Map tools">
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Pay for what you use, or get everything</h2>
+      <p class="sub">The app is free. Each extra feature is a one-time purchase, or ImpacTAK Pro unlocks all of them, including features added later. Family Sharing works for every purchase.</p>
+      <div class="price">
+        <div class="card"><h3>Single feature</h3><div class="amount">$4.99</div><p>One-time. Weather, Live Aircraft, Cameras, Ballistics Pro, Direction Finding, Offline Navigation, Team Vitals, Emergency Services, Water, Fuel, Repeater Directory or Plate Reader Map.</p></div>
+        <div class="card"><h3>Pro monthly</h3><div class="amount">$3.99</div><p>Everything, billed monthly.</p></div>
+        <div class="card best"><h3>Pro yearly</h3><div class="amount">$39.99</div><p>Everything, billed yearly. Best value.</p></div>
+        <div class="card"><h3>Lifetime</h3><div class="amount">$74.99</div><p>Everything, one payment, map packs included.</p></div>
+      </div>
+      <p class="note">Prices in U.S. dollars; App Store pricing applies in other countries.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="support/">Support</a>
+    <a href="privacy/">Privacy policy</a>
+    <a href="mailto:Cody@impact-precision.com">Contact</a>
+    <span class="legal">© 2026 Vaquero Technologies. ImpacTAK team alerts and SOS go only to your team; they do not contact emergency services. Map and layer data come from public sources and can be incomplete or out of date. Meshtastic, MeshCore, Garmin, Apple Watch and other names belong to their owners; ImpacTAK isn't affiliated with them.</span>
+  </div>
+</footer>
+
+</body>
+</html>

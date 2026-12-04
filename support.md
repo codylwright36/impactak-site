@@ -1,6 +1,7 @@
 ---
 layout: default
 title: ImpacTAK Support
+permalink: /support/
 ---
 
 # ImpacTAK Support
@@ -28,7 +29,13 @@ Yes. Save map areas for offline use, and use mesh radios or a direct IP link to 
 **Does team SOS call emergency services?**
 No. ImpacTAK alerts only go to your own team. Call your local emergency number in an emergency.
 
-**Where is my data stored?**
-On your device and on your team's own relay. See the [privacy policy](privacy/).
+**How do I get live readings from my Garmin watch?**
+Install the ImpacTAK Vitals app on the watch from Connect IQ. In ImpacTAK, open **Team vitals › Add Garmin › Choose watches in Garmin Connect**, pick the watch, then open ImpacTAK Vitals on the watch.
 
-[Privacy policy](privacy/)
+**Where do the Fuel, Water, Emergency, Repeater and Plate Reader layers come from?**
+Public data: OpenStreetMap, the U.S. Department of Energy, the FAA, USGS, CMS, the National Inventory of Dams and HearHam. Each layer's screen names its sources. Download your state while you have a connection; it then works with no signal.
+
+**Where is my data stored?**
+On your device and on your team's own relay. See the [privacy policy]({{ site.baseurl }}/privacy/).
+
+[Home]({{ site.baseurl }}/) · [Privacy policy]({{ site.baseurl }}/privacy/)
