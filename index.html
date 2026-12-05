@@ -7,26 +7,29 @@
 <meta name="description" content="Offline maps, end-to-end encrypted team chat and push-to-talk, mesh radios, ballistics, live cameras, repeaters, team vitals and field layers for iPhone. Built to work with or without a cell signal.">
 <meta property="og:title" content="ImpacTAK">
 <meta property="og:description" content="Team maps, push-to-talk and field tools that work with or without signal.">
-<meta property="og:image" content="assets/screens/map-tools.jpg">
+<meta property="og:image" content="https://codylwright36.github.io/impactak-site/assets/icon.png">
 <link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
 <style>
-  :root { --bg: #0b0c0e; --panel: #15171b; --line: #262a30; --text: #eef0f3; --dim: #9aa1ab; --accent: #ff8a1f; }
+  :root { --bg: #000; --panel: #111113; --line: #24262b; --text: #f2f2f4; --dim: #9ea2aa; --accent: #ff5200; --accent-text: #ff6a26; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
-  a { color: var(--accent); text-decoration: none; }
+  a { color: var(--accent-text); text-decoration: none; }
   a:hover { text-decoration: underline; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  header.top { position: sticky; top: 0; z-index: 10; background: rgba(11,12,14,.86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  header.top { position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
   header.top .wrap { display: flex; align-items: center; gap: 14px; height: 60px; }
   header.top img { width: 32px; height: 32px; border-radius: 8px; }
   header.top strong { font-size: 18px; letter-spacing: .02em; }
   header.top nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
   header.top nav a { color: var(--dim); }
   header.top nav a:hover { color: var(--text); text-decoration: none; }
+  .hero-bg { background: linear-gradient(to bottom, rgba(0,0,0,.15), rgba(0,0,0,.55) 70%, #000), url(assets/topo.jpg) center / cover no-repeat; }
   .hero { padding-top: 72px; padding-bottom: 40px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
   .hero h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -.02em; }
-  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero h1 em { font-style: normal; color: var(--accent-text); }
   .hero p.lead { font-size: 20px; color: var(--dim); margin: 0 0 28px; max-width: 34em; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .button { display: inline-block; padding: 13px 22px; border-radius: 12px; background: var(--accent); color: #111; font-weight: 650; }
@@ -41,7 +44,7 @@
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
   .card h3 { margin: 0 0 8px; font-size: 19px; }
   .card p { margin: 0; color: var(--dim); font-size: 15.5px; }
-  .card .tag { display: inline-block; font-size: 12px; font-weight: 650; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+  .card .tag { display: inline-block; font-size: 12px; font-weight: 650; color: var(--accent-text); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
   .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
   .feature.flip .shot { order: -1; }
   .feature ul { margin: 0; padding-left: 20px; color: var(--dim); }
@@ -82,6 +85,7 @@
     <strong>ImpacTAK</strong>
     <nav>
       <a class="hide-small" href="#features">Features</a>
+      <a class="hide-small" href="#drones">Drones</a>
       <a class="hide-small" href="#layers">Layers</a>
       <a href="#pricing">Pricing</a>
       <a href="support/">Support</a>
@@ -90,17 +94,19 @@
 </header>
 
 <main>
+  <div class="hero-bg">
   <div class="wrap hero">
     <div>
       <h1>Your team, your map and your shot. <em>With or without signal.</em></h1>
-      <p class="lead">ImpacTAK is a field app for iPhone: offline maps, end-to-end encrypted team chat and push-to-talk, mesh radios, ballistics, live cameras and the places you need when things go sideways. Built for hunters, search and rescue, ranchers, shooters and anyone whose team works where the bars run out.</p>
+      <p class="lead">ImpacTAK is a field app for iPhone: offline maps and turn-by-turn, end-to-end encrypted team chat and push-to-talk, mesh radios, ballistics, live drone video and the places you need when things go sideways. Built for hunters, search and rescue, ranchers, shooters and anyone whose team works where the bars run out.</p>
       <div class="cta">
         <a class="button" href="https://apps.apple.com/app/id6840101503">Get ImpacTAK for iPhone</a>
         <a class="button ghost" href="#features">See what it does</a>
       </div>
       <p class="note">Free to download. Core maps, team chat and push-to-talk are included; extra layers and tools are optional.</p>
     </div>
-    <img class="phone" src="assets/screens/map-tools.jpg" alt="ImpacTAK map tools: radar, forecast, aircraft, repeaters, cameras, drones, ballistics, direction finding, emergency, water, fuel and plate readers">
+    <img class="phone" src="assets/screens/map.jpg" alt="ImpacTAK on satellite: fire, police, ER, fuel and team members around downtown Denver">
+  </div>
   </div>
 
   <section id="features">
@@ -108,13 +114,32 @@
       <h2>One screen for the whole team</h2>
       <p class="sub">Everything works offline once it's on your phone. Your data stays on your devices and your team's own relay. No ads, no tracking.</p>
       <div class="grid">
-        <div class="card"><span class="tag">Maps</span><h3>Offline maps</h3><p>Satellite, topo and street maps, whole states saved for no signal, MGRS grid, routes, phase lines, areas and offline turn-by-turn.</p></div>
+        <div class="card"><span class="tag">Maps</span><h3>Offline maps</h3><p>Satellite, topo and street maps, whole states saved for no signal, MGRS grid, routes, phase lines and areas.</p></div>
+        <div class="card"><span class="tag">Navigation</span><h3>Turn-by-turn, no signal</h3><p>Driving and walking directions from road packs on your phone, with stops, rerouting and a tactical mode for off-road legs.</p></div>
         <div class="card"><span class="tag">Team</span><h3>Encrypted chat and PTT</h3><p>End-to-end encrypted messages, voice and positions. Push-to-talk from the Lock Screen, Action Button or a hardware PTT button.</p></div>
         <div class="card"><span class="tag">Radios</span><h3>Mesh radios</h3><p>Meshtastic and MeshCore over Bluetooth, TAK, APRS and LXMF, with live traffic on the map and mesh health alerts.</p></div>
         <div class="card"><span class="tag">Shooting</span><h3>Ballistics</h3><p>G1/G7 solver with published bullet libraries, holds for targets placed on the map, and live wind from a Bluetooth weather meter.</p></div>
         <div class="card"><span class="tag">Safety</span><h3>Team vitals and SOS</h3><p>Heart rate and readings from Apple Watch, Garmin watches and chest straps, shared with your team for a set time. SOS from phone or watch.</p></div>
-        <div class="card"><span class="tag">Awareness</span><h3>Weather, aircraft and drones</h3><p>Radar 24 hours back and ahead, ADS-B aircraft, Remote ID drones and thousands of live road and scenic cameras.</p></div>
+        <div class="card"><span class="tag">Awareness</span><h3>Weather and aircraft</h3><p>Radar 24 hours back and ahead, forecasts, and live ADS-B aircraft from your own receiver or the regional feed.</p></div>
+        <div class="card"><span class="tag">Drones</span><h3>Drone detection and live video</h3><p>Remote ID drones and their pilots on the map, and live video from your own drone with its view drawn on the ground.</p></div>
+        <div class="card"><span class="tag">Cameras</span><h3>Live road cameras</h3><p>Thousands of DOT, park and scenic cameras on the map, with view cones and a camera wall.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap feature flip">
+      <div>
+        <h2>Navigate with no signal</h2>
+        <p class="sub">Download a state's roads once. Directions, rerouting and arrival times then work anywhere, bars or not.</p>
+        <ul>
+          <li><b>Driving and walking</b> turn-by-turn from road packs stored on your phone.</li>
+          <li><b>Multiple stops</b> you can drag to reorder, with route choices you swipe between.</li>
+          <li><b>Tactical mode</b> for travel where the roads don't go.</li>
+          <li><b>Back to route</b> guidance when you leave the road.</li>
+        </ul>
+      </div>
+      <img class="shot" src="assets/screens/navigation.jpg" alt="Offline directions to Newport Harbor with two route choices and a Go button">
     </div>
   </section>
 
@@ -147,6 +172,22 @@
         </ul>
       </div>
       <img class="shot" src="assets/screens/repeaters.jpg" alt="Programming steps for a Baofeng UV-5R, filled in with a repeater's frequency, offset and tone">
+    </div>
+  </section>
+
+  <section id="drones">
+    <div class="wrap feature flip">
+      <div>
+        <h2>Drones: spot theirs, watch yours</h2>
+        <p class="sub">See every Remote ID drone nearby, and put your own drone's live video in front of the whole team.</p>
+        <ul>
+          <li><b>Remote ID detection</b> shows drones and where their pilots stand, live on the map.</li>
+          <li><b>Live video from any drone.</b> DJI, Autel, Parrot, Skydio, ArduPilot and PX4 stream to an ImpacTAK node, and every phone on the team finds the feed on its own. No server to set up.</li>
+          <li><b>The camera's view on the map.</b> The footprint of what the drone sees is drawn on the ground, from its position, heading and gimbal angle.</li>
+          <li><b>Share a feed</b> with a teammate in one tap.</li>
+        </ul>
+      </div>
+      <img class="shot" src="assets/screens/drones.jpg" alt="A Remote ID drone and its pilot on the map over downtown Denver">
     </div>
   </section>
 
@@ -184,12 +225,14 @@
     <div class="wrap">
       <h2>See it</h2>
       <div class="shots">
-        <img src="assets/screens/ballistics.jpg" alt="Ballistics holds for targets on the map">
+        <img src="assets/screens/ballistics.jpg" alt="Ballistics holds for two targets on the map">
         <img src="assets/screens/team-chat.jpg" alt="Encrypted team chat">
+        <img src="assets/screens/aircraft.jpg" alt="Live ADS-B aircraft over Colorado">
+        <img src="assets/screens/mesh.jpg" alt="Live MeshCore traffic across Colorado">
+        <img src="assets/screens/camera.jpg" alt="A Wyoming road camera with its live snapshot and position">
         <img src="assets/screens/repeater-map.jpg" alt="Repeaters grouped by band on the map">
-        <img src="assets/screens/mesh.jpg" alt="Mesh radio traffic on the map">
         <img src="assets/screens/night.jpg" alt="Red night mode">
-        <img src="assets/screens/map-tools.jpg" alt="Map tools">
+        <img src="assets/screens/map-tools.jpg" alt="Map tools: layers and tools you can reorder">
       </div>
     </div>
   </section>
