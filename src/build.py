@@ -41,6 +41,11 @@ def price_line(f):
     return f"<b>{E(f['price'])}</b> · $4.99 once, or included in ImpacTAK Pro and Lifetime"
 
 
+# The site's own address: canonical links, social previews, sitemap and the GitHub Pages CNAME.
+SITE = "https://getimpactak.com"
+PAGES = []
+
+
 def page(title, description, root, body, canonical=""):
     menu = []
     for gid, gname in C.GROUPS:
@@ -59,7 +64,9 @@ def page(title, description, root, body, canonical=""):
 <meta name="description" content="{E(description)}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(description)}">
-<meta property="og:image" content="https://codylwright36.github.io/impactak-site/assets/icon.png">
+<link rel="canonical" href="__CANONICAL__">
+<meta property="og:url" content="__CANONICAL__">
+<meta property="og:image" content="{SITE}/assets/icon.png">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="{root}assets/icon.png">
 <link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
@@ -384,6 +391,10 @@ def prose(slug, title, description):
 
 
 def write(rel, text):
+    if rel.endswith(".html"):
+        url = SITE + "/" + rel.removesuffix("index.html")
+        text = text.replace("__CANONICAL__", url)
+        PAGES.append(url)
     path = ROOT / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
@@ -398,4 +409,8 @@ if __name__ == "__main__":
     write("support/index.html", prose("support", "Support · ImpacTAK", "Help with ImpacTAK."))
     write("privacy/index.html", prose("privacy", "Privacy policy · ImpacTAK", "How ImpacTAK handles your data."))
     write(".nojekyll", "")
+    write("CNAME", SITE.removeprefix("https://") + "\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + "".join(f"  <url><loc>{u}</loc></url>\n" for u in PAGES) + "</urlset>\n")
     print("Built", 5 + len(C.FEATURES), "pages")
