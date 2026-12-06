@@ -54,10 +54,8 @@ FEATURES = [
             ("Your own relay", "Run the team relay yourself, connect to a TAK server, or go phone to phone with no server at all."),
         ],
         steps=[
-            ("Make a team", "Create a team and invite people with a code. Nobody signs up for anything.", "connections"),
-            ("Talk", "Hold the Talk button, or your hardware PTT button. Teammates hear it live and see who is talking.", "ptt"),
-            ("Message", "Chat, photos and voice clips stay encrypted from your phone to theirs.", "team-chat"),
-            ("See everyone", "Positions and trails update on the map while you move.", "map"),
+            ('Talk', "Hold Talk or your PTT button. Teammates hear it live and see who's speaking.", 'clip:team'),
+            ('Message', 'Text, photos and voice clips, end-to-end encrypted, with read receipts.', 'team-chat'),
         ],
         free=["Everything on this page"], paid=[],
         sources=["Your team's own relay, a TAK server you choose, a mesh radio, or a direct IP link"],
@@ -80,8 +78,8 @@ FEATURES = [
             ("Coverage planning", "Suggests where a new node would reach the most ground, from terrain."),
         ],
         steps=[
-            ("Pair your radio", "Connect a Meshtastic or MeshCore radio over Bluetooth.", "connections"),
-            ("Watch the mesh", "Traffic between nodes is drawn live, colored by speed and age.", "mesh"),
+            ('Pick a mesh', "Your own radio, or a regional feed such as Colorado's.", 'connections'),
+            ('Watch it live', "Packets drawn between nodes as they're heard, with the feed underneath.", 'clip:mesh'),
         ],
         free=["Everything on this page"], paid=[],
         sources=["Your own radio, and public regional feeds such as CoreScope where available"],
@@ -106,9 +104,9 @@ FEATURES = [
             ("Map tools you arrange", "Every layer and tool in one sheet you can reorder, with the ones you use most first."),
         ],
         steps=[
-            ("Open Map tools", "Layers and tools live in one sheet. Tap to turn on, hold for settings.", "map-tools"),
-            ("Plan", "Drop points, draw routes and areas, and measure, all shared with the team.", "map"),
-            ("Go dark", "Night mode turns the whole app red for low light.", "night"),
+            ('Open Map tools', 'Every layer and tool in one sheet. Tap to turn on, hold for settings.', 'map-tools'),
+            ('Tilt into 3D', 'Two fingers tilt the map over the terrain.', 'clip:maps'),
+            ('Go dark', 'Night mode turns the whole app red for low light.', 'night'),
         ],
         free=["Offline maps of any area up to 250 km", "Every planning tool on this page"],
         paid=["Whole-state and whole-country mission maps come with Offline Navigation"],
@@ -118,7 +116,7 @@ FEATURES = [
     ),
     dict(
         slug="navigation", group="map", name="Offline navigation", short="Offline navigation",
-        price="Offline Navigation", shot="navigation",
+        price="Offline Navigation", shot="nav-guidance",
         tagline="Turn-by-turn directions with no signal, from road maps stored on your phone.",
         stats=[(STATS["states"], "state road packs"), ("0 bars", "needed to route and reroute"), ("Drive + walk", "routing modes")],
         intro="Phone navigation stops at the edge of coverage, which is usually where the trip gets interesting. "
@@ -132,8 +130,8 @@ FEATURES = [
             ("Mission maps", "Whole-state and whole-country map downloads for working offline."),
         ],
         steps=[
-            ("Pick a destination", "Search, tap the map or choose a saved point. Routes appear with times.", "navigation"),
-            ("Go", "Turn-by-turn guidance runs from the road pack, bars or not.", "navigation"),
+            ('Pick a destination', 'Routes appear with times. Swipe between them, then Go.', 'clip:navigation'),
+            ('Follow the turns', "Turn-by-turn guidance with what's next, from road packs on your phone.", 'clip:guidance'),
         ],
         free=["Turn-by-turn with a connection (Apple Maps)", "Offline maps of any area up to 250 km"],
         paid=["State road packs", "Offline turn-by-turn and rerouting", "Whole-state and whole-country mission maps"],
@@ -144,7 +142,7 @@ FEATURES = [
     ),
     dict(
         slug="weather", group="awareness", name="Weather", short="Weather",
-        price="Weather", shot="map-tools",
+        price="Weather", shot="weather-radar",
         tagline="Radar on your map, 24 hours back and 24 hours ahead.",
         stats=[("48 h", "radar loop: 24 back, 24 ahead"), ("7-day", "forecast with rain and wind"), ("NWS", "alerts for your area")],
         intro="Weather decides the day, and switching apps to check it costs you the map. ImpacTAK lays radar right on top "
@@ -154,7 +152,9 @@ FEATURES = [
             ("7-day forecast", "Rain chance, wind and temperature for wherever the map is centered."),
             ("Weather alerts", "National Weather Service alerts for your area."),
         ],
-        steps=[("Turn on Radar", "Radar and Forecast are tiles in Map tools.", "map-tools")],
+        steps=[
+            ('Radar and forecast', 'Turn on Radar and Forecast. Press play to run the loop back and ahead.', 'clip:weather'),
+        ],
         free=["Radar right now", "A 2-day forecast"],
         paid=["Radar loop 24 h back and ahead", "7-day forecast", "Weather alerts"],
         sources=["NEXRAD and HRRR imagery from the Iowa Environmental Mesonet", "National Weather Service forecasts and alerts"],
@@ -163,7 +163,7 @@ FEATURES = [
     ),
     dict(
         slug="aircraft", group="awareness", name="Live aircraft", short="Live aircraft",
-        price="Live Aircraft", shot="aircraft",
+        price="Live Aircraft", shot="aircraft-map",
         tagline="Every aircraft broadcasting ADS-B, live on your map.",
         stats=[("Live", "ADS-B positions"), ("2", "sources: your receiver or the regional feed"), ("CoT", "tracks shared to TAK")],
         intro="Helicopters, tankers and survey planes change the picture on the ground. ImpacTAK shows every aircraft "
@@ -173,7 +173,10 @@ FEATURES = [
             ("Your own receiver", "An ImpacTAK node with an ADS-B receiver feeds the map with no internet."),
             ("TAK sharing", "Aircraft go out as Cursor-on-Target tracks."),
         ],
-        steps=[("See the sky", "Aircraft appear on the map with callsigns and tracks.", "aircraft")],
+        steps=[
+            ('Turn on Aircraft', 'Every aircraft broadcasting ADS-B appears with its callsign.', 'aircraft-map'),
+            ('Open one', 'Type, registration, altitude, speed, track and climb rate.', 'clip:aircraft'),
+        ],
         free=["The 5 nearest aircraft with callsign and type"],
         paid=["Every aircraft in range", "Full details", "Cursor-on-Target tracks"],
         sources=["adsb.lol open data", "Your own ADS-B receiver on an ImpacTAK node"],
@@ -182,7 +185,7 @@ FEATURES = [
     ),
     dict(
         slug="drones", group="awareness", name="Drones and live video", short="Drones and live video",
-        price=FREE, shot="drones",
+        price=FREE, shot="drones-map",
         tagline="See the drones around you, and put your own drone's video in front of the team.",
         stats=[("Remote ID", "drones and their pilots"), ("Any", "drone brand for live video"), ("0", "servers to set up")],
         intro="Drones are everywhere, and most broadcast who and where they are. ImpacTAK listens for them. When the drone "
@@ -194,7 +197,7 @@ FEATURES = [
             ("Share a feed", "Send a feed to a teammate in one tap."),
         ],
         steps=[
-            ("Spot drones", "Remote ID drones and their pilots appear on the map.", "drones"),
+            ('Spot drones', 'Remote ID drones and where their pilots stand, live on the map.', 'clip:drones'),
         ],
         free=["Everything on this page"], paid=[],
         sources=["Remote ID broadcasts heard by your phone", "Video relayed by an ImpacTAK node"],
@@ -204,7 +207,7 @@ FEATURES = [
     ),
     dict(
         slug="cameras", group="awareness", name="Live cameras", short="Live cameras",
-        price="Live Cameras", shot="camera",
+        price="Live Cameras", shot="cameras-map",
         tagline="Road, park and scenic cameras on your map, pointed the right way.",
         stats=[(STATS["cameras"], "camera views"), ("7,981", "live video streams"), ("17,211", "still cameras that refresh")],
         intro="Before you drive a pass or a flooded road, you want to see it. State DOTs, parks and weather networks "
@@ -216,8 +219,8 @@ FEATURES = [
             ("Snapshots", "Grab a captioned frame and pin it to the map."),
         ],
         steps=[
-            ("Find a camera", "Cameras sit on the map with view cones.", "camera-cones"),
-            ("Open it", "Live picture, owner, position in MGRS, and a snapshot to share.", "camera"),
+            ('Cameras along the road', 'Each camera with a cone for the way it looks.', 'cameras-map'),
+            ('Open one', 'The live picture, who runs it, MGRS, and a snapshot to share.', 'clip:cameras'),
         ],
         free=["Map locations", "Three preview cameras", "Your own camera feeds"],
         paid=["The full camera catalog", "Camera wall"],
@@ -296,7 +299,7 @@ FEATURES = [
     ),
     dict(
         slug="repeaters", group="layers", name="Repeater directory", short="Repeater directory",
-        price="Repeater Directory", shot="repeater-programming",
+        price="Repeater Directory", shot="repeaters-map",
         tagline="Every listed repeater in your state, offline, with steps to program your radio.",
         stats=[(STATS["repeaters"], "repeaters and linked nodes"), ("10,983", "analog FM repeaters"), ("3,066", "digital repeaters")],
         intro="Finding a repeater is half the job; getting it into a Baofeng in the dark is the other half. ImpacTAK "
@@ -309,8 +312,8 @@ FEATURES = [
             ("Line of sight", "Coverage from terrain, with FCC tower heights."),
         ],
         steps=[
-            ("Find one", "Repeaters grouped on the map, colored by band.", "repeater-clusters"),
-            ("Program it", "Step-by-step keypad instructions for your radio.", "repeater-programming"),
+            ('Find one', 'Repeaters grouped on the map, colored by band.', 'repeaters-map'),
+            ('Program it', 'Open a repeater, pick your radio, follow the keypad steps.', 'clip:repeaters'),
         ],
         free=["OpenStreetMap repeaters", "Imported lists", "Line of sight and coverage", "FCC towers and your notes"],
         paid=["HearHam state downloads", "Programming steps for popular radios", "CHIRP export", "Linked-network details"],
@@ -320,7 +323,7 @@ FEATURES = [
     ),
     dict(
         slug="plate-readers", group="layers", name="Plate reader map", short="Plate reader map",
-        price="Plate Reader Map", shot="plate-alerts",
+        price="Plate Reader Map", shot="plates-map",
         tagline="Mapped license plate reader cameras on your map, which way they face, and alerts as you drive.",
         stats=[(STATS["plates"], "mapped plate readers"), ("108,790", "Flock Safety cameras"), ("11", "makers identified")],
         intro="Automated license plate readers log every car that passes. Volunteers have mapped where they are. "
@@ -331,7 +334,11 @@ FEATURES = [
             ("Drive alerts", "A notification and an optional spoken warning as you approach one, even with the screen locked."),
             ("Drive stats", "Cameras passed and alerts, kept on your phone."),
         ],
-        steps=[("Set alerts", "Choose how far ahead to warn you and whether to speak it.", "plate-alerts")],
+        steps=[
+            ('See them', 'Mapped plate readers, grouped by area, with view cones.', 'plates-map'),
+            ('Open one', 'Maker, which way it faces, what it watches, and when it was mapped.', 'clip:plates'),
+            ('Set alerts', 'Choose how far ahead to warn you and whether to speak it.', 'plate-alerts'),
+        ],
         free=["The nearest mapped plate reader"],
         paid=["Every mapped plate reader", "View cones", "Drive alerts with spoken warning", "Drive stats"],
         sources=["OpenStreetMap (ODbL), mapped largely by DeFlock volunteers"],
@@ -341,7 +348,7 @@ FEATURES = [
     ),
     dict(
         slug="ballistics", group="tools", name="Ballistics", short="Ballistics",
-        price="Ballistics Pro", shot="ballistics",
+        price="Ballistics Pro", shot="ballistics-map",
         tagline="A G1/G7 solver that puts the hold on the target you dropped on the map.",
         stats=[(STATS["bullets"], "bullets from published libraries"), ("4", "makers: Sierra, Berger, Hornady, Barnes"), ("G1 + G7", "drag models")],
         intro="A ballistic app that doesn't know where the target is makes you range, read angle and guess wind by hand. "
@@ -355,8 +362,8 @@ FEATURES = [
             ("Range rings", "Rings around you on the map."),
         ],
         steps=[
-            ("Drop targets", "Place targets on the map; each gets range, angle and holds.", "ballistics"),
-            ("Read the dope", "A full table for your load, out to the range you choose.", "dope"),
+            ('Drop targets', 'Each target gets range, elevation hold and wind, right on the map.', 'clip:ballistics'),
+            ('Read the dope', 'A full table for your load, out to the range you choose.', 'dope'),
         ],
         free=["Full solutions out to 500 m"],
         paid=["Solutions at every range", "Full dope tables", "Course of fire with live wind and angle"],

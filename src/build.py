@@ -138,11 +138,11 @@ def home():
     rest = [f for f in C.FEATURES if f["slug"] not in headline]
     cells = "".join(f'<div><h3><a href="features/{f["slug"]}/" style="color:inherit">{E(f["short"])}</a></h3><p>{E(f["tagline"])}</p></div>' for f in rest)
     day = [
-        ("Plan the ground", "Save the area offline, drop points and routes, and share them with the team in one tap.", "map-tools"),
-        ("Move with no signal", "Turn-by-turn directions and rerouting from road packs on your phone.", "navigation"),
-        ("Stay on one channel", "Push-to-talk and encrypted chat over your relay, a mesh radio or a direct link.", "ptt"),
-        ("Watch the sky", "Aircraft and Remote ID drones around you, live on the map.", "aircraft"),
-        ("Make the shot", "Targets from the map get range, angle and holds from your weather meter.", "ballistics"),
+        ("Plan the ground", "Save the area offline, drop points and routes, and share them with the team in one tap.", "clip:maps"),
+        ("Move with no signal", "Turn-by-turn directions and rerouting from road packs on your phone.", "clip:navigation"),
+        ("Stay on one channel", "Push-to-talk and encrypted chat over your relay, a mesh radio or a direct link.", "clip:team"),
+        ("Watch the sky", "Aircraft and Remote ID drones around you, live on the map.", "clip:aircraft"),
+        ("Make the shot", "Targets from the map get range, angle and holds from your weather meter.", "clip:ballistics"),
     ]
     body = f"""
 <div class="hero topo">
@@ -237,7 +237,7 @@ def feature_page(i, f):
     lists = lambda xs: "<ul>" + "".join(f"<li>{E(x)}</li>" for x in xs) + "</ul>"
     prev, nxt = C.FEATURES[i - 1], C.FEATURES[(i + 1) % len(C.FEATURES)]
     walk = ""
-    if len(f["steps"]) > 1:
+    if f["steps"]:
         walk = f"""<section>
   <div class="wrap">
     <div class="head"><span class="eyebrow">How it works</span><h2>{E(f['short'])}, <em>step by step</em>.</h2></div>
