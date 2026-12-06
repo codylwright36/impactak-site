@@ -254,7 +254,7 @@ FEATURES = [
     ),
     dict(
         slug="water", group="layers", name="Water sources", short="Water sources",
-        price="Water Sources", shot="water-panel",
+        price="Water Sources", shot="water-map",
         tagline="Springs, lakes, wells, live stream gauges and dams on your map, offline.",
         stats=[(STATS["water"], "water sources"), ("Live", "USGS stream flow"), ("50 + DC", "states")],
         intro="Water is the first thing you run out of and the hardest thing to find on a normal map. ImpacTAK maps "
@@ -266,7 +266,11 @@ FEATURES = [
             ("Nearest water", "Distance and bearing to the nearest of each kind."),
             ("Treatment guide", "Boil, bleach and iodine directions, and a boil timer, free."),
         ],
-        steps=[("Find water", "Nearest water, by kind, with distance and bearing.", "water-panel")],
+        steps=[
+            ("Turn on Water", "One tap in Map tools. Springs, lakes, gauges and dams appear around you.", "clip:water"),
+            ("Open one", "Distance, bearing and county, a reminder to treat it, then Navigate.", "water-card"),
+            ("Find water", "Nearest water, by kind, with distance and bearing, and how to treat it.", "water-panel"),
+        ],
         free=["The water treatment guide and boil timer"],
         paid=["Every source on the map", "Nearest water", "Place cards with live flow"],
         sources=["USGS National Water Information System", "USGS GNIS", "National Inventory of Dams (USACE)"],
@@ -393,7 +397,7 @@ FEATURES = [
     ),
     dict(
         slug="direction-finding", group="tools", name="Direction finding", short="Direction finding",
-        price="Direction Finding", shot="map-tools",
+        price="Direction Finding", shot="df-map",
         tagline="Find a transmitter with your SDR node and the phone's compass.",
         stats=[("Bearings", "crossed into a fix"), ("SDR", "RTL-SDR or HackRF on a node"), ("Practice", "mode with a simulated signal")],
         intro="Finding a stuck mic, a lost beacon or an interfering transmitter means walking bearings and doing the "
@@ -403,7 +407,13 @@ FEATURES = [
             ("Bearings to a fix", "Take bearings from several spots; they're crossed into an estimate."),
             ("On the map", "Bearings and the estimate drawn where you can walk to them."),
         ],
-        steps=[("Turn on Find signal", "Direction finding is a tile in Map tools.", "map-tools")],
+        steps=[
+            ("Listen and turn", "Pick your node and a frequency, then turn slowly. The sweep shows where it's strongest.",
+             "clip:direction-finding"),
+            ("Cross your bearings", "Save a bearing, move a few hundred metres and take another. The estimate gets a grid reference.",
+             "df-estimate"),
+            ("Walk to it", "Bearing lines and the estimated transmitter on the map.", "df-map"),
+        ],
         free=["Practice mode with a simulated signal"],
         paid=["Live signal sweeps from your SDR node", "Bearing crossing", "Bearings and estimate on the map"],
         sources=["Your own SDR on an ImpacTAK node"],
