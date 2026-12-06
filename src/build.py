@@ -157,12 +157,13 @@ def home():
     <div>
       <span class="eyebrow">End-to-end encrypted · Works without signal</span>
       <h1>Your team, your map, your shot. <em>No signal needed.</em></h1>
-      <p class="lead">ImpacTAK is a field app for iPhone: offline maps and turn-by-turn, encrypted team chat and push-to-talk, mesh radios, ballistics, live drone video, and millions of mapped places you need when things go sideways.</p>
+      <p class="lead">ImpacTAK is a field app for iPhone and Mac: offline maps and turn-by-turn, encrypted team chat and push-to-talk, mesh radios, ballistics, live drone video, and millions of mapped places you need when things go sideways.</p>
       <div class="cta"><a class="button" href="{C.APP_STORE}">{APPLE}Download on the App Store</a><a class="button ghost" href="features/">See every feature</a></div>
+      <div class="platforms"><span>iPhone</span><span>Mac</span></div>
       <p class="fine">Free to download. Maps, team chat, push-to-talk and mesh radios are free; field layers and tools are $4.99 each or all in Pro.</p>
     </div>
-    <div class="devices">
-      <div class="phone"><img src="{shot(root, 'navigation')}" alt="Offline directions with two route choices"></div>
+    <div class="devices trio">
+      <div class="mac"><div class="screen"><img src="{shot(root, 'mac')}" alt="ImpacTAK on a Mac: the team map with layers and tools"></div><div class="base"></div></div>
       <div class="phone"><img src="{shot(root, 'map')}" alt="Fire, police, ER, fuel and teammates on a satellite map"></div>
     </div>
   </div>
