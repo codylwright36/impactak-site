@@ -77,4 +77,4 @@ ImpacTAK is not directed to children under 13.
 We'll update this page and its date when this policy changes.
 
 ## Contact
-Email [Cody@impact-precision.com](mailto:Cody@impact-precision.com) with questions about this policy or your data.
+Email [support@getimpactak.com](mailto:support@getimpactak.com) with questions about this policy or your data.

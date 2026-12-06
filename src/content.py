@@ -5,7 +5,7 @@ here when the data is rebuilt; every page that shows a number reads it from STAT
 """
 
 APP_STORE = "https://apps.apple.com/app/id6840101503"
-CONTACT = "Cody@impact-precision.com"
+CONTACT = "support@getimpactak.com"
 
 STATS = {
     "water": "1,776,126",

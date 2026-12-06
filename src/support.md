@@ -10,7 +10,7 @@ ImpacTAK puts your team, your map and your shot on one screen: offline maps, enc
 
 ## Contact
 
-Email **[Cody@impact-precision.com](mailto:Cody@impact-precision.com)**. Include your iPhone model, iOS version and the ImpacTAK version from **Settings › About**. If you can, attach a diagnostics report from the same screen.
+Email **[support@getimpactak.com](mailto:support@getimpactak.com)**. Include your iPhone model, iOS version and the ImpacTAK version from **Settings › About**. If you can, attach a diagnostics report from the same screen.
 
 ## Common questions
 
