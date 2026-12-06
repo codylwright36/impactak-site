@@ -4,262 +4,113 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ImpacTAK · Team maps, push-to-talk and field tools that work without signal</title>
-<meta name="description" content="Offline maps, end-to-end encrypted team chat and push-to-talk, mesh radios, ballistics, live cameras, repeaters, team vitals and field layers for iPhone. Built to work with or without a cell signal.">
-<meta property="og:title" content="ImpacTAK">
-<meta property="og:description" content="Team maps, push-to-talk and field tools that work with or without signal.">
+<meta name="description" content="Offline maps and navigation, encrypted team chat and push-to-talk, mesh radios, ballistics, drones and millions of mapped field places for iPhone.">
+<meta property="og:title" content="ImpacTAK · Team maps, push-to-talk and field tools that work without signal">
+<meta property="og:description" content="Offline maps and navigation, encrypted team chat and push-to-talk, mesh radios, ballistics, drones and millions of mapped field places for iPhone.">
 <meta property="og:image" content="https://codylwright36.github.io/impactak-site/assets/icon.png">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#000000">
-<style>
-  :root { --bg: #000; --panel: #111113; --line: #24262b; --text: #f2f2f4; --dim: #9ea2aa; --accent: #ff5200; --accent-text: #ff6a26; }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
-  a { color: var(--accent-text); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  header.top { position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-  header.top .wrap { display: flex; align-items: center; gap: 14px; height: 60px; }
-  header.top img { width: 32px; height: 32px; border-radius: 8px; }
-  header.top strong { font-size: 18px; letter-spacing: .02em; }
-  header.top nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
-  header.top nav a { color: var(--dim); }
-  header.top nav a:hover { color: var(--text); text-decoration: none; }
-  .hero-bg { background: linear-gradient(to bottom, rgba(0,0,0,.15), rgba(0,0,0,.55) 70%, #000), url(assets/topo.jpg) center / cover no-repeat; }
-  .hero { padding-top: 72px; padding-bottom: 40px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
-  .hero h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -.02em; }
-  .hero h1 em { font-style: normal; color: var(--accent-text); }
-  .hero p.lead { font-size: 20px; color: var(--dim); margin: 0 0 28px; max-width: 34em; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .button { display: inline-block; padding: 13px 22px; border-radius: 12px; background: var(--accent); color: #111; font-weight: 650; }
-  .button:hover { text-decoration: none; filter: brightness(1.08); }
-  .button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
-  .note { color: var(--dim); font-size: 14px; margin-top: 14px; }
-  .phone { width: 100%; max-width: 330px; justify-self: center; border-radius: 42px; border: 8px solid #1d2026; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px #2c3038; }
-  section { padding: 64px 0; border-top: 1px solid var(--line); }
-  section h2 { font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 10px; letter-spacing: -.01em; }
-  section p.sub { color: var(--dim); margin: 0 0 36px; max-width: 44em; font-size: 18px; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-  .card h3 { margin: 0 0 8px; font-size: 19px; }
-  .card p { margin: 0; color: var(--dim); font-size: 15.5px; }
-  .card .tag { display: inline-block; font-size: 12px; font-weight: 650; color: var(--accent-text); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
-  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-  .feature.flip .shot { order: -1; }
-  .feature ul { margin: 0; padding-left: 20px; color: var(--dim); }
-  .feature li { margin: 6px 0; }
-  .feature li b { color: var(--text); font-weight: 600; }
-  .shot { width: 100%; max-width: 300px; justify-self: center; border-radius: 34px; border: 7px solid #1d2026; box-shadow: 0 20px 60px rgba(0,0,0,.55); }
-  .shots { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
-  .shots img { flex: 0 0 220px; width: 220px; border-radius: 26px; border: 6px solid #1d2026; scroll-snap-align: start; }
-  .price { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .price .card { text-align: center; }
-  .price .amount { font-size: 34px; font-weight: 700; margin: 6px 0; }
-  .price .card.best { border-color: var(--accent); }
-  .layers { columns: 2; column-gap: 36px; color: var(--dim); padding-left: 20px; margin: 0; }
-  .layers li { margin: 6px 0; break-inside: avoid; }
-  .layers b { color: var(--text); font-weight: 600; }
-  footer { border-top: 1px solid var(--line); padding: 36px 0 60px; color: var(--dim); font-size: 14px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 28px; }
-  footer .legal { flex-basis: 100%; }
-  @media (max-width: 880px) {
-    .hero, .feature { grid-template-columns: 1fr; }
-    .feature.flip .shot { order: 0; }
-    .grid { grid-template-columns: 1fr 1fr; }
-    .price { grid-template-columns: 1fr 1fr; }
-    header.top nav a.hide-small { display: none; }
-  }
-  @media (max-width: 560px) {
-    .grid, .price { grid-template-columns: 1fr; }
-    .layers { columns: 1; }
-    .hero { padding-top: 40px; }
-  }
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
-
 <header class="top">
   <div class="wrap">
-    <img src="assets/icon.png" alt="">
-    <strong>ImpacTAK</strong>
-    <nav>
-      <a class="hide-small" href="#features">Features</a>
-      <a class="hide-small" href="#drones">Drones</a>
-      <a class="hide-small" href="#layers">Layers</a>
-      <a href="#pricing">Pricing</a>
+    <a class="brand" href=""><img src="assets/icon.png" alt="">ImpacTAK</a>
+    <button class="menu-toggle" aria-expanded="false" aria-label="Menu">Menu</button>
+    <nav class="nav">
+      <div class="menu"><button aria-haspopup="true">Features</button>
+        <div class="mega"><div><div><div class="group">Team</div><a href="features/team/">Team chat and PTT<span>Your team on one channel, end-to-end encrypted, over whatever link you have</span></a><a href="features/mesh/">Mesh radios<span>Meshtastic and MeshCore on the map, with no cell service at all</span></a></div><div><div class="group">Map and navigation</div><a href="features/maps/">Offline maps<span>Satellite, topo and street maps that keep working when the bars run out</span></a><a href="features/navigation/">Offline navigation<span>Turn-by-turn directions with no signal, from road maps stored on your phone</span></a></div></div><div><div><div class="group">Awareness</div><a href="features/weather/">Weather<span>Radar on your map, 24 hours back and 24 hours ahead</span></a><a href="features/aircraft/">Live aircraft<span>Every aircraft broadcasting ADS-B, live on your map</span></a><a href="features/drones/">Drones and live video<span>See the drones around you, and put your own drone&#x27;s video in front of the team</span></a><a href="features/cameras/">Live cameras<span>Road, park and scenic cameras on your map, pointed the right way</span></a></div></div><div><div><div class="group">Field layers</div><a href="features/emergency/">Emergency services<span>Every hospital, ER, fire, police and EMS station on your map, offline</span></a><a href="features/water/">Water sources<span>Springs, lakes, wells, live stream gauges and dams on your map, offline</span></a><a href="features/fuel/">Fuel finder<span>Gas, diesel, truck stops, propane, marine and aviation fuel on your map, offline</span></a><a href="features/repeaters/">Repeater directory<span>Every listed repeater in your state, offline, with steps to program your radio</span></a><a href="features/plate-readers/">Plate reader map<span>Mapped license plate reader cameras on your map, which way they face, and alerts as you drive</span></a></div><div><div class="group">Field tools</div><a href="features/ballistics/">Ballistics<span>A G1/G7 solver that puts the hold on the target you dropped on the map</span></a><a href="features/team-vitals/">Team vitals<span>See your whole team&#x27;s heart rate and readings, and know when someone needs you</span></a><a href="features/direction-finding/">Direction finding<span>Find a transmitter with your SDR node and the phone&#x27;s compass</span></a></div></div><div class="all"><a href="features/">All features →</a></div></div>
+      </div>
+      <a href="pricing/">Pricing</a>
       <a href="support/">Support</a>
+      <a class="button small" href="https://apps.apple.com/app/id6840101503"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.84.86-3.6 2.18-1.54 2.67-.39 6.62 1.1 8.79.73 1.06 1.6 2.25 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.53zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg>App Store</a>
     </nav>
   </div>
 </header>
-
 <main>
-  <div class="hero-bg">
-  <div class="wrap hero">
+
+<div class="hero topo">
+  <div class="wrap">
     <div>
-      <h1>Your team, your map and your shot. <em>With or without signal.</em></h1>
-      <p class="lead">ImpacTAK is a field app for iPhone: offline maps and turn-by-turn, end-to-end encrypted team chat and push-to-talk, mesh radios, ballistics, live drone video and the places you need when things go sideways. Built for hunters, search and rescue, ranchers, shooters and anyone whose team works where the bars run out.</p>
-      <div class="cta">
-        <a class="button" href="https://apps.apple.com/app/id6840101503">Get ImpacTAK for iPhone</a>
-        <a class="button ghost" href="#features">See what it does</a>
-      </div>
-      <p class="note">Free to download. Core maps, team chat and push-to-talk are included; extra layers and tools are optional.</p>
+      <span class="eyebrow">End-to-end encrypted · Works without signal</span>
+      <h1>Your team, your map, your shot. <em>No signal needed.</em></h1>
+      <p class="lead">ImpacTAK is a field app for iPhone: offline maps and turn-by-turn, encrypted team chat and push-to-talk, mesh radios, ballistics, live drone video, and millions of mapped places you need when things go sideways.</p>
+      <div class="cta"><a class="button" href="https://apps.apple.com/app/id6840101503"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.84.86-3.6 2.18-1.54 2.67-.39 6.62 1.1 8.79.73 1.06 1.6 2.25 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.53zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg>Download on the App Store</a><a class="button ghost" href="features/">See every feature</a></div>
+      <p class="fine">Free to download. Maps, team chat, push-to-talk and mesh radios are free; field layers and tools are $4.99 each or all in Pro.</p>
     </div>
-    <img class="phone" src="assets/screens/map.jpg" alt="ImpacTAK on satellite: fire, police, ER, fuel and team members around downtown Denver">
+    <div class="devices">
+      <div class="phone"><img src="assets/screens/navigation.jpg" alt="Offline directions with two route choices"></div>
+      <div class="phone"><img src="assets/screens/map.jpg" alt="Fire, police, ER, fuel and teammates on a satellite map"></div>
+    </div>
   </div>
+</div>
+
+<section class="tight">
+  <div class="wrap"><div class="stats "><div><b>1,776,126</b><span>water sources mapped</span></div><div><b>211,174</b><span>fuel stops</span></div><div><b>135,323</b><span>plate readers mapped</span></div><div><b>107,664</b><span>hospitals, fire, police and EMS</span></div><div><b>25,727</b><span>live camera views</span></div><div><b>14,112</b><span>repeaters, with programming steps</span></div><div><b>50 + DC</b><span>states with offline road packs</span></div><div><b>474</b><span>bullets in the ballistics library</span></div></div></div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">What it does</span><h2>One app instead of <em>six</em>.</h2>
+      <p>Maps, radio, team chat, navigation, ballistics and the places you'd otherwise look up one website at a time, on one screen that keeps working past the last cell tower.</p></div>
+    <div class="tiles"><a class="tile" href="features/team/"><img src="assets/screens/ptt.jpg" alt="" loading="lazy"><div class="cap"><small>Team</small><h3>Team chat and PTT</h3><p>Your team on one channel, end-to-end encrypted, over whatever link you have.</p></div></a><a class="tile" href="features/navigation/"><img src="assets/screens/navigation.jpg" alt="" loading="lazy"><div class="cap"><small>Map and navigation</small><h3>Offline navigation</h3><p>Turn-by-turn directions with no signal, from road maps stored on your phone.</p></div></a><a class="tile" href="features/drones/"><img src="assets/screens/drones.jpg" alt="" loading="lazy"><div class="cap"><small>Awareness</small><h3>Drones and live video</h3><p>See the drones around you, and put your own drone&#x27;s video in front of the team.</p></div></a><a class="tile" href="features/ballistics/"><img src="assets/screens/ballistics.jpg" alt="" loading="lazy"><div class="cap"><small>Field tools</small><h3>Ballistics</h3><p>A G1/G7 solver that puts the hold on the target you dropped on the map.</p></div></a><a class="tile" href="features/cameras/"><img src="assets/screens/camera.jpg" alt="" loading="lazy"><div class="cap"><small>Awareness</small><h3>Live cameras</h3><p>Road, park and scenic cameras on your map, pointed the right way.</p></div></a><a class="tile" href="features/repeaters/"><img src="assets/screens/repeater-programming.jpg" alt="" loading="lazy"><div class="cap"><small>Field layers</small><h3>Repeater directory</h3><p>Every listed repeater in your state, offline, with steps to program your radio.</p></div></a><a class="tile" href="features/mesh/"><img src="assets/screens/mesh.jpg" alt="" loading="lazy"><div class="cap"><small>Team</small><h3>Mesh radios</h3><p>Meshtastic and MeshCore on the map, with no cell service at all.</p></div></a><a class="tile" href="features/plate-readers/"><img src="assets/screens/plate-alerts.jpg" alt="" loading="lazy"><div class="cap"><small>Field layers</small><h3>Plate reader map</h3><p>Mapped license plate reader cameras on your map, which way they face, and alerts as you drive.</p></div></a></div>
   </div>
+</section>
 
-  <section id="features">
-    <div class="wrap">
-      <h2>One screen for the whole team</h2>
-      <p class="sub">Everything works offline once it's on your phone. Your data stays on your devices and your team's own relay. No ads, no tracking.</p>
-      <div class="grid">
-        <div class="card"><span class="tag">Maps</span><h3>Offline maps</h3><p>Satellite, topo and street maps, whole states saved for no signal, MGRS grid, routes, phase lines and areas.</p></div>
-        <div class="card"><span class="tag">Navigation</span><h3>Turn-by-turn, no signal</h3><p>Driving and walking directions from road packs on your phone, with stops, rerouting and a tactical mode for off-road legs.</p></div>
-        <div class="card"><span class="tag">Team</span><h3>Encrypted chat and PTT</h3><p>End-to-end encrypted messages, voice and positions. Push-to-talk from the Lock Screen, Action Button or a hardware PTT button.</p></div>
-        <div class="card"><span class="tag">Radios</span><h3>Mesh radios</h3><p>Meshtastic and MeshCore over Bluetooth, TAK, APRS and LXMF, with live traffic on the map and mesh health alerts.</p></div>
-        <div class="card"><span class="tag">Shooting</span><h3>Ballistics</h3><p>G1/G7 solver with published bullet libraries, holds for targets placed on the map, and live wind from a Bluetooth weather meter.</p></div>
-        <div class="card"><span class="tag">Safety</span><h3>Team vitals and SOS</h3><p>Heart rate and readings from Apple Watch, Garmin watches and chest straps, shared with your team for a set time. SOS from phone or watch.</p></div>
-        <div class="card"><span class="tag">Awareness</span><h3>Weather and aircraft</h3><p>Radar 24 hours back and ahead, forecasts, and live ADS-B aircraft from your own receiver or the regional feed.</p></div>
-        <div class="card"><span class="tag">Drones</span><h3>Drone detection and live video</h3><p>Remote ID drones and their pilots on the map, and live video from your own drone with its view drawn on the ground.</p></div>
-        <div class="card"><span class="tag">Cameras</span><h3>Live road cameras</h3><p>Thousands of DOT, park and scenic cameras on the map, with view cones and a camera wall.</p></div>
-      </div>
-    </div>
-  </section>
+<section>
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">A day in the field</span><h2>From plan to shot, <em>on one map</em>.</h2></div>
+    <div class="walk"><div class="stage"><div class="phone"><img src="assets/screens/map-tools.jpg" alt=""><img src="assets/screens/navigation.jpg" alt=""><img src="assets/screens/ptt.jpg" alt=""><img src="assets/screens/aircraft.jpg" alt=""><img src="assets/screens/ballistics.jpg" alt=""></div></div><ol><li><div class="count">01 / 05<i></i></div><h3>Plan the ground</h3><p>Save the area offline, drop points and routes, and share them with the team in one tap.</p><div class="phone sm shot"><img src="assets/screens/map-tools.jpg" alt="Plan the ground" loading="lazy"></div></li><li><div class="count">02 / 05<i></i></div><h3>Move with no signal</h3><p>Turn-by-turn directions and rerouting from road packs on your phone.</p><div class="phone sm shot"><img src="assets/screens/navigation.jpg" alt="Move with no signal" loading="lazy"></div></li><li><div class="count">03 / 05<i></i></div><h3>Stay on one channel</h3><p>Push-to-talk and encrypted chat over your relay, a mesh radio or a direct link.</p><div class="phone sm shot"><img src="assets/screens/ptt.jpg" alt="Stay on one channel" loading="lazy"></div></li><li><div class="count">04 / 05<i></i></div><h3>Watch the sky</h3><p>Aircraft and Remote ID drones around you, live on the map.</p><div class="phone sm shot"><img src="assets/screens/aircraft.jpg" alt="Watch the sky" loading="lazy"></div></li><li><div class="count">05 / 05<i></i></div><h3>Make the shot</h3><p>Targets from the map get range, angle and holds from your weather meter.</p><div class="phone sm shot"><img src="assets/screens/ballistics.jpg" alt="Make the shot" loading="lazy"></div></li></ol></div>
+  </div>
+</section>
 
-  <section>
-    <div class="wrap feature flip">
-      <div>
-        <h2>Navigate with no signal</h2>
-        <p class="sub">Download a state's roads once. Directions, rerouting and arrival times then work anywhere, bars or not.</p>
-        <ul>
-          <li><b>Driving and walking</b> turn-by-turn from road packs stored on your phone.</li>
-          <li><b>Multiple stops</b> you can drag to reorder, with route choices you swipe between.</li>
-          <li><b>Tactical mode</b> for travel where the roads don't go.</li>
-          <li><b>Back to route</b> guidance when you leave the road.</li>
-        </ul>
-      </div>
-      <img class="shot" src="assets/screens/navigation.jpg" alt="Offline directions to Newport Harbor with two route choices and a Go button">
-    </div>
-  </section>
+<section>
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Everything else</span><h2>Downloaded by state. <em>Ready offline.</em></h2>
+      <p>Public data from USGS, the FAA, the Department of Energy, CMS, OpenStreetMap and HearHam, cleaned up and packed into small downloads for each state.</p></div>
+    <div class="cells"><div><h3><a href="features/maps/" style="color:inherit">Offline maps</a></h3><p>Satellite, topo and street maps that keep working when the bars run out.</p></div><div><h3><a href="features/weather/" style="color:inherit">Weather</a></h3><p>Radar on your map, 24 hours back and 24 hours ahead.</p></div><div><h3><a href="features/aircraft/" style="color:inherit">Live aircraft</a></h3><p>Every aircraft broadcasting ADS-B, live on your map.</p></div><div><h3><a href="features/emergency/" style="color:inherit">Emergency services</a></h3><p>Every hospital, ER, fire, police and EMS station on your map, offline.</p></div><div><h3><a href="features/water/" style="color:inherit">Water sources</a></h3><p>Springs, lakes, wells, live stream gauges and dams on your map, offline.</p></div><div><h3><a href="features/fuel/" style="color:inherit">Fuel finder</a></h3><p>Gas, diesel, truck stops, propane, marine and aviation fuel on your map, offline.</p></div><div><h3><a href="features/team-vitals/" style="color:inherit">Team vitals</a></h3><p>See your whole team&#x27;s heart rate and readings, and know when someone needs you.</p></div><div><h3><a href="features/direction-finding/" style="color:inherit">Direction finding</a></h3><p>Find a transmitter with your SDR node and the phone&#x27;s compass.</p></div></div>
+  </div>
+</section>
 
-  <section>
-    <div class="wrap feature">
-      <div>
-        <h2>Encrypted team chat and push-to-talk</h2>
-        <p class="sub">Your team, end to end encrypted, on your own relay, a mesh radio or a direct link.</p>
-        <ul>
-          <li><b>Push-to-talk</b> from the Lock Screen and Dynamic Island, the Action Button, Control Center or a Bluetooth PTT button.</li>
-          <li><b>Positions and trails</b> for everyone, geofence alerts and a warning when someone stops reporting.</li>
-          <li><b>Check-ins and SOS</b> that reach the team when it matters. Team alerts go only to your team; they don't call emergency services.</li>
-          <li><b>After-action replay</b> of where everyone went, exported as GPX.</li>
-        </ul>
-      </div>
-      <img class="shot" src="assets/screens/ptt.jpg" alt="Push-to-talk screen">
-    </div>
-  </section>
+<section class="topo dim">
+  <div class="wrap lock">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8a5.2 5.2 0 0 0-5.2 5.2v3H6a2.2 2.2 0 0 0-2.2 2.2v8.6A2.2 2.2 0 0 0 6 23h12a2.2 2.2 0 0 0 2.2-2.2v-8.6A2.2 2.2 0 0 0 18 10h-.8V7A5.2 5.2 0 0 0 12 1.8zm-3.2 5.2a3.2 3.2 0 1 1 6.4 0v3H8.8V7z"/></svg>
+    <h2>Encrypted on your phone. <em>Readable only by your team.</em></h2>
+    <p>Chat, photos, voice, positions and markers are encrypted before they leave your iPhone. They travel through your own relay, a mesh radio or a direct link. No ads, no tracking, no account.</p>
+    <div class="chips"><span>Chat</span><span>Photos</span><span>Push-to-talk</span><span>Positions</span><span>Markers</span><span>Routes</span></div>
+  </div>
+</section>
 
-  <section>
-    <div class="wrap feature flip">
-      <div>
-        <h2>Repeaters, programmed in a minute</h2>
-        <p class="sub">About 14,000 U.S. repeaters and linked nodes, downloaded by state for no signal.</p>
-        <ul>
-          <li><b>Colored by band</b> and grouped when you zoom out, with IRLP, AllStar, EchoLink and DMR network details.</li>
-          <li><b>Programming steps</b> for popular radios (Baofeng, Quansheng, BTECH, Yaesu, Kenwood, AnyTone, TYT and GMRS radios), filled in with the repeater's own numbers.</li>
-          <li><b>CHIRP files</b> for loading nearby repeaters from a computer.</li>
-          <li><b>Line of sight and coverage</b> from terrain, with FCC tower heights.</li>
-        </ul>
-      </div>
-      <img class="shot" src="assets/screens/repeaters.jpg" alt="Programming steps for a Baofeng UV-5R, filled in with a repeater's frequency, offset and tone">
-    </div>
-  </section>
+<section>
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Pricing</span><h2>Free to start. <em>Pay for what you use.</em></h2>
+      <p>Each field layer and tool is a one-time $4.99, or ImpacTAK Pro unlocks all of them, including ones added later. Family Sharing works for every purchase.</p></div>
+    <div class="plans"><div class="plan"><small>Single feature</small><div class="amount">$4.99</div><div class="per">one time</div><p>Any one paid feature, yours for good.</p></div><div class="plan"><small>Pro monthly</small><div class="amount">$3.99</div><div class="per">a month</div><p>Every paid feature, billed monthly.</p></div><div class="plan best"><small>Pro yearly</small><div class="amount">$39.99</div><div class="per">a year</div><p>Every paid feature, billed yearly. Best value.</p></div><div class="plan"><small>Lifetime</small><div class="amount">$74.99</div><div class="per">once</div><p>Every paid feature, one payment, map packs included.</p></div></div>
+    <p style="margin-top:22px"><a href="pricing/">Compare what's free and what each purchase adds →</a></p>
+  </div>
+</section>
 
-  <section id="drones">
-    <div class="wrap feature flip">
-      <div>
-        <h2>Drones: spot theirs, watch yours</h2>
-        <p class="sub">See every Remote ID drone nearby, and put your own drone's live video in front of the whole team.</p>
-        <ul>
-          <li><b>Remote ID detection</b> shows drones and where their pilots stand, live on the map.</li>
-          <li><b>Live video from any drone.</b> DJI, Autel, Parrot, Skydio, ArduPilot and PX4 stream to an ImpacTAK node, and every phone on the team finds the feed on its own. No server to set up.</li>
-          <li><b>The camera's view on the map.</b> The footprint of what the drone sees is drawn on the ground, from its position, heading and gimbal angle.</li>
-          <li><b>Share a feed</b> with a teammate in one tap.</li>
-        </ul>
-      </div>
-      <img class="shot" src="assets/screens/drones.jpg" alt="A Remote ID drone and its pilot on the map over downtown Denver">
-    </div>
-  </section>
+<div class="band topo dim">
+  <div class="wrap"><h2>Take it past <em>the last bar</em>.</h2><p>Free on the App Store for iPhone.</p>
+  <a class="button" href="https://apps.apple.com/app/id6840101503"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.84.86-3.6 2.18-1.54 2.67-.39 6.62 1.1 8.79.73 1.06 1.6 2.25 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.53zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg>Download on the App Store</a></div>
+</div>
 
-  <section>
-    <div class="wrap feature">
-      <div>
-        <h2>Live cameras, pointed the right way</h2>
-        <p class="sub">Thousands of state DOT, park and scenic cameras on the map, with live video where the agency publishes it.</p>
-        <ul>
-          <li><b>View cones</b> where a camera's view is known, and arrows for the traffic it watches.</li>
-          <li><b>Camera wall</b> for watching several at once, and snapshots you can pin to the map.</li>
-          <li><b>Oklahoma, Wyoming and 30+ states</b> placed on the map from the agencies' own data.</li>
-        </ul>
-      </div>
-      <img class="shot" src="assets/screens/cameras.jpg" alt="Oklahoma City road cameras on the map with view cones">
-    </div>
-  </section>
-
-  <section id="layers">
-    <div class="wrap">
-      <h2>Field layers, offline by state</h2>
-      <p class="sub">Public data, cleaned up and packed into small downloads for each state, so the nearest one is a tap away with no signal.</p>
-      <ul class="layers">
-        <li><b>Emergency services.</b> Hospitals with ER status, urgent care, fire, police, ambulance and pharmacies. The nearest ER is always free.</li>
-        <li><b>Water sources.</b> Springs, lakes, waterfalls, wells, dams and live USGS stream gauges, with a treatment guide and boil timer.</li>
-        <li><b>Fuel.</b> Gas with diesel, truck stops, marine fuel, propane, avgas and Jet A, E85, biodiesel and EV charging, plus a range and generator calculator.</li>
-        <li><b>Repeaters.</b> Every listed repeater in your state, with programming steps for your radio.</li>
-        <li><b>Plate readers.</b> Mapped license plate reader cameras from OpenStreetMap, which way they face, and optional drive alerts.</li>
-        <li><b>Mission maps.</b> Whole areas and road packs saved for offline navigation and rerouting.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>See it</h2>
-      <div class="shots">
-        <img src="assets/screens/ballistics.jpg" alt="Ballistics holds for two targets on the map">
-        <img src="assets/screens/team-chat.jpg" alt="Encrypted team chat">
-        <img src="assets/screens/aircraft.jpg" alt="Live ADS-B aircraft over Colorado">
-        <img src="assets/screens/mesh.jpg" alt="Live MeshCore traffic across Colorado">
-        <img src="assets/screens/camera.jpg" alt="A Wyoming road camera with its live snapshot and position">
-        <img src="assets/screens/repeater-map.jpg" alt="Repeaters grouped by band on the map">
-        <img src="assets/screens/night.jpg" alt="Red night mode">
-        <img src="assets/screens/map-tools.jpg" alt="Map tools: layers and tools you can reorder">
-      </div>
-    </div>
-  </section>
-
-  <section id="pricing">
-    <div class="wrap">
-      <h2>Pay for what you use, or get everything</h2>
-      <p class="sub">The app is free. Each extra feature is a one-time purchase, or ImpacTAK Pro unlocks all of them, including features added later. Family Sharing works for every purchase.</p>
-      <div class="price">
-        <div class="card"><h3>Single feature</h3><div class="amount">$4.99</div><p>One-time. Weather, Live Aircraft, Cameras, Ballistics Pro, Direction Finding, Offline Navigation, Team Vitals, Emergency Services, Water, Fuel, Repeater Directory or Plate Reader Map.</p></div>
-        <div class="card"><h3>Pro monthly</h3><div class="amount">$3.99</div><p>Everything, billed monthly.</p></div>
-        <div class="card best"><h3>Pro yearly</h3><div class="amount">$39.99</div><p>Everything, billed yearly. Best value.</p></div>
-        <div class="card"><h3>Lifetime</h3><div class="amount">$74.99</div><p>Everything, one payment, map packs included.</p></div>
-      </div>
-      <p class="note">Prices in U.S. dollars; App Store pricing applies in other countries.</p>
-    </div>
-  </section>
 </main>
-
 <footer>
   <div class="wrap">
-    <a href="support/">Support</a>
-    <a href="privacy/">Privacy policy</a>
-    <a href="mailto:Cody@impact-precision.com">Contact</a>
-    <span class="legal">© 2026 Vaquero Technologies. ImpacTAK team alerts and SOS go only to your team; they do not contact emergency services. Map and layer data come from public sources and can be incomplete or out of date. Meshtastic, MeshCore, Garmin, Apple Watch and other names belong to their owners; ImpacTAK isn't affiliated with them.</span>
+    <div>
+      <a class="brand" href=""><img src="assets/icon.png" alt="">ImpacTAK</a>
+      <p style="margin-top:16px;max-width:26em">Team maps, push-to-talk and field tools for iPhone that work with or without signal.</p>
+      <p style="margin-top:18px"><a class="button small" href="https://apps.apple.com/app/id6840101503"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.84.86-3.6 2.18-1.54 2.67-.39 6.62 1.1 8.79.73 1.06 1.6 2.25 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.53zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg>Download on the App Store</a></p>
+    </div>
+    <div><h4>Team and map</h4><a href="features/team/">Team chat and PTT</a><a href="features/mesh/">Mesh radios</a><a href="features/maps/">Offline maps</a><a href="features/navigation/">Offline navigation</a></div>
+    <div><h4>Awareness and tools</h4><a href="features/weather/">Weather</a><a href="features/aircraft/">Live aircraft</a><a href="features/drones/">Drones and live video</a><a href="features/cameras/">Live cameras</a><a href="features/ballistics/">Ballistics</a><a href="features/team-vitals/">Team vitals</a><a href="features/direction-finding/">Direction finding</a></div>
+    <div><h4>Field layers</h4><a href="features/emergency/">Emergency services</a><a href="features/water/">Water sources</a><a href="features/fuel/">Fuel finder</a><a href="features/repeaters/">Repeater directory</a><a href="features/plate-readers/">Plate reader map</a><h4 style="margin-top:26px">ImpacTAK</h4>
+      <a href="pricing/">Pricing</a><a href="support/">Support</a><a href="privacy/">Privacy policy</a><a href="mailto:Cody@impact-precision.com">Contact</a></div>
+    <p class="legal">© 2026 Vaquero Technologies. ImpacTAK team alerts and SOS go only to your team; they do not contact emergency services. Map and layer data come from public sources and can be incomplete or out of date. Meshtastic, MeshCore, Garmin, Apple Watch, DJI and other names belong to their owners; ImpacTAK isn't affiliated with them.</p>
   </div>
 </footer>
-
 </body>
 </html>

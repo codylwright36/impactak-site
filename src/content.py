@@ -1,0 +1,407 @@
+"""Everything the site says, in one place. build.py turns it into pages.
+
+Counts come from the ImpacTAK content server catalog (layers/*) and the app's own data, read 2026-12-05. Update them
+here when the data is rebuilt; every page that shows a number reads it from STATS.
+"""
+
+APP_STORE = "https://apps.apple.com/app/id6840101503"
+CONTACT = "Cody@impact-precision.com"
+
+STATS = {
+    "water": "1,776,126",
+    "fuel": "211,174",
+    "plates": "135,323",
+    "emergency": "107,664",
+    "cameras": "25,727",
+    "repeaters": "14,112",
+    "states": "50 + DC",
+    "bullets": "474",
+}
+
+GROUPS = [
+    ("team", "Team"),
+    ("map", "Map and navigation"),
+    ("awareness", "Awareness"),
+    ("layers", "Field layers"),
+    ("tools", "Field tools"),
+]
+
+FREE = "Included free"
+
+# Each feature becomes /features/<slug>/.
+#   price      FREE, or the in-app purchase name (each is $4.99 once, or part of Pro and Lifetime)
+#   stats      big numbers at the top: (value, label)
+#   gets       "What you get": (lead, text)
+#   steps      the walkthrough: (title, text, screenshot)
+#   free/paid  what works before and after the purchase
+#   sources    where the data comes from
+#   notes      field notes: the honest limits
+FEATURES = [
+    dict(
+        slug="team", group="team", name="Encrypted team chat and push-to-talk", short="Team chat and PTT",
+        price=FREE, shot="ptt",
+        tagline="Your team on one channel, end-to-end encrypted, over whatever link you have.",
+        stats=[("E2EE", "messages, voice and positions"), ("4", "ways to key up: screen, Lock Screen, Action Button, PTT button"), ("0", "accounts to make")],
+        intro="Radios are loud, group texts leak, and most team apps need everyone on the same carrier with good signal. "
+              "ImpacTAK puts chat, push-to-talk and positions on one encrypted team channel that rides your own relay, a "
+              "mesh radio or a direct link between phones, and keeps queuing when nothing is reachable.",
+        gets=[
+            ("Push-to-talk", "Hold to talk and release to send. Key up from the Lock Screen and Dynamic Island, the Action Button, Control Center or a Bluetooth PTT button."),
+            ("Encrypted chat", "Text, photos and voice clips, end-to-end encrypted, with read receipts. Messages queue offline and send when a connection comes back."),
+            ("Positions and trails", "Everyone on the map with fading trails, geofence alerts and a warning when someone stops reporting."),
+            ("Check-ins and SOS", "Timed check-ins that tell the team when one is missed, and an SOS from your iPhone or Apple Watch."),
+            ("After-action replay", "Play back where everyone went on a timeline, and export it as GPX."),
+            ("Your own relay", "Run the team relay yourself, connect to a TAK server, or go phone to phone with no server at all."),
+        ],
+        steps=[
+            ("Make a team", "Create a team and invite people with a code. Nobody signs up for anything.", "connections"),
+            ("Talk", "Hold the Talk button, or your hardware PTT button. Teammates hear it live and see who is talking.", "ptt"),
+            ("Message", "Chat, photos and voice clips stay encrypted from your phone to theirs.", "team-chat"),
+            ("See everyone", "Positions and trails update on the map while you move.", "map"),
+        ],
+        free=["Everything on this page"], paid=[],
+        sources=["Your team's own relay, a TAK server you choose, a mesh radio, or a direct IP link"],
+        notes=["Team alerts and SOS go only to your team. They do not call emergency services.",
+               "Push-to-talk needs some link between phones: internet, a relay on your network, or a direct connection."],
+        requires=["iPhone with iOS 18 or later", "Apple Watch optional for SOS"],
+    ),
+    dict(
+        slug="mesh", group="team", name="Mesh radios", short="Mesh radios",
+        price=FREE, shot="mesh",
+        tagline="Meshtastic and MeshCore on the map, with no cell service at all.",
+        stats=[("2", "radio families: Meshtastic and MeshCore"), ("4", "protocols: TAK, APRS, LXMF, mesh"), ("Live", "packet traffic on the map")],
+        intro="LoRa mesh radios carry your team's positions and messages for miles with no towers, but their own apps "
+              "show a list, not a picture. ImpacTAK pairs the radio over Bluetooth and draws the mesh on your map: who "
+              "is heard, how well, and where the traffic flows.",
+        gets=[
+            ("Pair over Bluetooth", "Meshtastic and MeshCore radios connect from Settings, with TAK, APRS and LXMF traffic on the same map."),
+            ("Live traffic", "Packets drawn between nodes as they're heard, with clustering, a time window and filters."),
+            ("Mesh health", "Signal, battery and last heard for every node, and an alert when a repeater goes quiet."),
+            ("Coverage planning", "Suggests where a new node would reach the most ground, from terrain."),
+        ],
+        steps=[
+            ("Pair your radio", "Connect a Meshtastic or MeshCore radio over Bluetooth.", "connections"),
+            ("Watch the mesh", "Traffic between nodes is drawn live, colored by speed and age.", "mesh"),
+        ],
+        free=["Everything on this page"], paid=[],
+        sources=["Your own radio, and public regional feeds such as CoreScope where available"],
+        notes=["Mesh range depends on terrain, antennas and node placement.",
+               "Public regional feeds show other people's traffic; your team's own channel stays encrypted."],
+        requires=["A Meshtastic or MeshCore radio with Bluetooth"],
+    ),
+    dict(
+        slug="maps", group="map", name="Offline maps", short="Offline maps",
+        price=FREE, shot="map-tools",
+        tagline="Satellite, topo and street maps that keep working when the bars run out.",
+        stats=[("250 km", "free offline area size"), ("MGRS", "grid, coordinates and bearings"), ("Night + glove", "modes for the field")],
+        intro="Most map apps go blank right when you need them. ImpacTAK saves the areas you'll work in ahead of time and "
+              "puts the tools for planning and talking about ground, like grids, routes, phase lines and measurements, "
+              "one tap away.",
+        gets=[
+            ("Offline map areas", "Save satellite, topo and street maps for any area up to 250 km across, free."),
+            ("MGRS and coordinates", "Grid, compass, center coordinates and distance and bearing from you."),
+            ("Plan on the map", "Points, routes, phase lines, areas and measurements, shared with your team in one tap."),
+            ("Line of sight", "Coverage and line of sight from terrain, for radios, glassing and placement."),
+            ("Night and glove modes", "A red night mode that protects your eyes, and larger controls for gloves."),
+            ("Map tools you arrange", "Every layer and tool in one sheet you can reorder, with the ones you use most first."),
+        ],
+        steps=[
+            ("Open Map tools", "Layers and tools live in one sheet. Tap to turn on, hold for settings.", "map-tools"),
+            ("Plan", "Drop points, draw routes and areas, and measure, all shared with the team.", "map"),
+            ("Go dark", "Night mode turns the whole app red for low light.", "night"),
+        ],
+        free=["Offline maps of any area up to 250 km", "Every planning tool on this page"],
+        paid=["Whole-state and whole-country mission maps come with Offline Navigation"],
+        sources=["Apple Maps satellite and street imagery", "USGS terrain"],
+        notes=["Save areas while you have a good connection; large areas take a while to download."],
+        requires=["iPhone with iOS 18 or later"],
+    ),
+    dict(
+        slug="navigation", group="map", name="Offline navigation", short="Offline navigation",
+        price="Offline Navigation", shot="navigation",
+        tagline="Turn-by-turn directions with no signal, from road maps stored on your phone.",
+        stats=[(STATS["states"], "state road packs"), ("0 bars", "needed to route and reroute"), ("Drive + walk", "routing modes")],
+        intro="Phone navigation stops at the edge of coverage, which is usually where the trip gets interesting. "
+              "ImpacTAK downloads a state's roads once, then routes, reroutes and times your trip entirely on the phone.",
+        gets=[
+            ("State road packs", "Download the roads for any state from the ImpacTAK content server, for all 50 states and DC."),
+            ("Routing with no signal", "Turn-by-turn directions and rerouting with no connection."),
+            ("Multiple stops", "Add stops and drag them to reorder, and swipe between route choices with arrival times."),
+            ("Tactical mode", "For travel where the roads don't go."),
+            ("Back to route", "Guidance back to the road when you leave it."),
+            ("Mission maps", "Whole-state and whole-country map downloads for working offline."),
+        ],
+        steps=[
+            ("Pick a destination", "Search, tap the map or choose a saved point. Routes appear with times.", "navigation"),
+            ("Go", "Turn-by-turn guidance runs from the road pack, bars or not.", "navigation"),
+        ],
+        free=["Turn-by-turn with a connection (Apple Maps)", "Offline maps of any area up to 250 km"],
+        paid=["State road packs", "Offline turn-by-turn and rerouting", "Whole-state and whole-country mission maps"],
+        sources=["OpenStreetMap roads (ODbL), packaged by state on the ImpacTAK content server"],
+        notes=["Road data comes from OpenStreetMap and can be out of date in places. Watch the road, not the phone.",
+               "Download the packs you need before you leave coverage."],
+        requires=["Storage for the state packs you choose"],
+    ),
+    dict(
+        slug="weather", group="awareness", name="Weather", short="Weather",
+        price="Weather", shot="map-tools",
+        tagline="Radar on your map, 24 hours back and 24 hours ahead.",
+        stats=[("48 h", "radar loop: 24 back, 24 ahead"), ("7-day", "forecast with rain and wind"), ("NWS", "alerts for your area")],
+        intro="Weather decides the day, and switching apps to check it costs you the map. ImpacTAK lays radar right on top "
+              "of your ground and lets you scrub back to see where the storm came from and forward to see where it's going.",
+        gets=[
+            ("Radar loop", "The past 24 hours of NEXRAD radar and the HRRR forecast 24 hours ahead, on your map."),
+            ("7-day forecast", "Rain chance, wind and temperature for wherever the map is centered."),
+            ("Weather alerts", "National Weather Service alerts for your area."),
+        ],
+        steps=[("Turn on Radar", "Radar and Forecast are tiles in Map tools.", "map-tools")],
+        free=["Radar right now", "A 2-day forecast"],
+        paid=["Radar loop 24 h back and ahead", "7-day forecast", "Weather alerts"],
+        sources=["NEXRAD and HRRR imagery from the Iowa Environmental Mesonet", "National Weather Service forecasts and alerts"],
+        notes=["Forecast radar is a model, not an observation. Treat it as a guide."],
+        requires=["A connection to load radar and forecasts"],
+    ),
+    dict(
+        slug="aircraft", group="awareness", name="Live aircraft", short="Live aircraft",
+        price="Live Aircraft", shot="aircraft",
+        tagline="Every aircraft broadcasting ADS-B, live on your map.",
+        stats=[("Live", "ADS-B positions"), ("2", "sources: your receiver or the regional feed"), ("CoT", "tracks shared to TAK")],
+        intro="Helicopters, tankers and survey planes change the picture on the ground. ImpacTAK shows every aircraft "
+              "broadcasting ADS-B around you, from your own receiver with no internet, or from the public regional feed.",
+        gets=[
+            ("Every aircraft in range", "Callsign, type, altitude, speed, climb rate, squawk and distance."),
+            ("Your own receiver", "An ImpacTAK node with an ADS-B receiver feeds the map with no internet."),
+            ("TAK sharing", "Aircraft go out as Cursor-on-Target tracks."),
+        ],
+        steps=[("See the sky", "Aircraft appear on the map with callsigns and tracks.", "aircraft")],
+        free=["The 5 nearest aircraft with callsign and type"],
+        paid=["Every aircraft in range", "Full details", "Cursor-on-Target tracks"],
+        sources=["adsb.lol open data", "Your own ADS-B receiver on an ImpacTAK node"],
+        notes=["Aircraft that don't broadcast ADS-B won't appear."],
+        requires=["A connection for the regional feed, or an ImpacTAK node with an ADS-B receiver"],
+    ),
+    dict(
+        slug="drones", group="awareness", name="Drones and live video", short="Drones and live video",
+        price=FREE, shot="drones",
+        tagline="See the drones around you, and put your own drone's video in front of the team.",
+        stats=[("Remote ID", "drones and their pilots"), ("Any", "drone brand for live video"), ("0", "servers to set up")],
+        intro="Drones are everywhere, and most broadcast who and where they are. ImpacTAK listens for them. When the drone "
+              "is yours, its live video goes to every phone on the team, with the camera's view drawn on the ground.",
+        gets=[
+            ("Remote ID detection", "Drones and where their pilots stand, live on the map, heard over Bluetooth."),
+            ("Live video from any drone", "DJI, Autel, Parrot, Skydio, ArduPilot and PX4 stream to an ImpacTAK node, and every phone on the team finds the feed on its own."),
+            ("The camera's view on the map", "The footprint of what the camera sees, drawn on the ground from position, heading and gimbal angle."),
+            ("Share a feed", "Send a feed to a teammate in one tap."),
+        ],
+        steps=[
+            ("Spot drones", "Remote ID drones and their pilots appear on the map.", "drones"),
+        ],
+        free=["Everything on this page"], paid=[],
+        sources=["Remote ID broadcasts heard by your phone", "Video relayed by an ImpacTAK node"],
+        notes=["Remote ID is self-reported. It can be missing, wrong or spoofed.",
+               "Your phone listens for Remote ID only while the Drones layer is on and ImpacTAK is open."],
+        requires=["Live video needs an ImpacTAK node on the team network"],
+    ),
+    dict(
+        slug="cameras", group="awareness", name="Live cameras", short="Live cameras",
+        price="Live Cameras", shot="camera",
+        tagline="Road, park and scenic cameras on your map, pointed the right way.",
+        stats=[(STATS["cameras"], "camera views"), ("7,981", "live video streams"), ("17,211", "still cameras that refresh")],
+        intro="Before you drive a pass or a flooded road, you want to see it. State DOTs, parks and weather networks "
+              "publish thousands of cameras on hundreds of websites. ImpacTAK puts them on one map, with which way each one looks.",
+        gets=[
+            ("Thousands of cameras", "Live video and refreshing stills from state DOTs, parks, USGS river cameras and scenic feeds."),
+            ("View cones", "Where a camera's view is known, the map shows which way it points."),
+            ("Camera wall", "Watch several at once, and keep favorites."),
+            ("Snapshots", "Grab a captioned frame and pin it to the map."),
+        ],
+        steps=[
+            ("Find a camera", "Cameras sit on the map with view cones.", "camera-cones"),
+            ("Open it", "Live picture, owner, position in MGRS, and a snapshot to share.", "camera"),
+        ],
+        free=["Map locations", "Three preview cameras", "Your own camera feeds"],
+        paid=["The full camera catalog", "Camera wall"],
+        sources=["State DOT and 511 systems", "National parks and USGS", "NOAA and other public camera networks"],
+        notes=["Cameras play from their owners' servers and can be late, frozen or offline."],
+        requires=["A connection to play cameras"],
+    ),
+    dict(
+        slug="emergency", group="layers", name="Emergency services", short="Emergency services",
+        price="Emergency Services", shot="map",
+        tagline="Every hospital, ER, fire, police and EMS station on your map, offline.",
+        stats=[(STATS["emergency"], "places"), ("51,877", "fire stations"), ("7,108", "hospitals")],
+        intro="When something goes wrong far from town, the question is where the nearest real help is, and the phone "
+              "usually has no signal to answer it. ImpacTAK downloads every emergency service in your state ahead of time.",
+        gets=[
+            ("Hospitals with ER status", "Hospitals marked by whether they run an emergency room, plus 2,911 urgent care clinics."),
+            ("Fire, police and EMS", "51,877 fire stations, 18,197 police stations and 6,910 ambulance stations."),
+            ("Pharmacies", "20,661 pharmacies."),
+            ("Nearest of each", "Distance and bearing to the nearest of every kind, with Call and Navigate."),
+            ("Offline by state", "Downloaded by state, about 0.4 MB each, then works with no signal."),
+        ],
+        steps=[("Turn on Emergency", "Places appear on the map, and Nearest lists the closest of each.", "map")],
+        free=["The nearest emergency room, always"],
+        paid=["Every hospital, urgent care, fire, police, ambulance station and pharmacy", "Every Nearest row", "Place cards with Call and Navigate"],
+        sources=["USGS National Structures Dataset", "CMS Hospital General Information", "OpenStreetMap (ODbL)"],
+        notes=["Call your local emergency number in an emergency. Listings can be out of date."],
+        requires=["About 0.4 MB per state"],
+    ),
+    dict(
+        slug="water", group="layers", name="Water sources", short="Water sources",
+        price="Water Sources", shot="water-panel",
+        tagline="Springs, lakes, wells, live stream gauges and dams on your map, offline.",
+        stats=[(STATS["water"], "water sources"), ("Live", "USGS stream flow"), ("50 + DC", "states")],
+        intro="Water is the first thing you run out of and the hardest thing to find on a normal map. ImpacTAK maps "
+              "every spring, lake, well and gauge in the state, and tells you how to make it safe to drink.",
+        gets=[
+            ("Springs, lakes and waterfalls", "From USGS place names, downloaded by state."),
+            ("Wells and dams", "Wells from USGS and dams from the National Inventory of Dams."),
+            ("Live stream gauges", "Flow and height from USGS gauges when you have signal."),
+            ("Nearest water", "Distance and bearing to the nearest of each kind."),
+            ("Treatment guide", "Boil, bleach and iodine directions, and a boil timer, free."),
+        ],
+        steps=[("Find water", "Nearest water, by kind, with distance and bearing.", "water-panel")],
+        free=["The water treatment guide and boil timer"],
+        paid=["Every source on the map", "Nearest water", "Place cards with live flow"],
+        sources=["USGS National Water Information System", "USGS GNIS", "National Inventory of Dams (USACE)"],
+        notes=["A mapped source can be dry, private or unsafe. Treat all wild water before drinking."],
+        requires=["About 7 MB per state on average"],
+    ),
+    dict(
+        slug="fuel", group="layers", name="Fuel finder", short="Fuel finder",
+        price="Fuel Finder", shot="map",
+        tagline="Gas, diesel, truck stops, propane, marine and aviation fuel on your map, offline.",
+        stats=[(STATS["fuel"], "fuel stops"), ("106,515", "gas stations"), ("84,795", "EV chargers")],
+        intro="Running dry in a truck, a boat or a plane ends the trip. ImpacTAK maps every kind of fuel, so the "
+              "nearest diesel, propane fill or Jet A is a tap away with no signal.",
+        gets=[
+            ("Gas and diesel", "106,515 gas stations, with diesel marked, and 3,549 truck stops."),
+            ("Propane and marine", "3,624 propane fills and 516 marine fuel docks."),
+            ("Aviation", "Avgas and Jet A at 3,247 public airports, with attended hours."),
+            ("Alternative fuels", "84,795 EV chargers, 4,932 E85 stations, biodiesel, renewable diesel, CNG, LNG and hydrogen."),
+            ("Range calculator", "Vehicle range and generator runtime, free."),
+        ],
+        steps=[("Find fuel", "The nearest fuel of each kind, with distance and bearing.", "map")],
+        free=["The vehicle range and generator runtime calculator"],
+        paid=["Every fuel stop on the map", "Nearest fuel", "Place cards with hours and fuel types"],
+        sources=["OpenStreetMap (ODbL)", "U.S. Department of Energy Alternative Fuels Data Center", "FAA NASR"],
+        notes=["Hours and fuel types change. Call ahead when it matters."],
+        requires=["About 0.9 MB per state on average"],
+    ),
+    dict(
+        slug="repeaters", group="layers", name="Repeater directory", short="Repeater directory",
+        price="Repeater Directory", shot="repeater-programming",
+        tagline="Every listed repeater in your state, offline, with steps to program your radio.",
+        stats=[(STATS["repeaters"], "repeaters and linked nodes"), ("10,983", "analog FM repeaters"), ("3,066", "digital repeaters")],
+        intro="Finding a repeater is half the job; getting it into a Baofeng in the dark is the other half. ImpacTAK "
+              "maps them all by state and walks you through programming your radio with that repeater's own numbers.",
+        gets=[
+            ("Every listed repeater", "About 14,000 U.S. repeaters and linked nodes from HearHam, colored by band and grouped when you zoom out."),
+            ("Programming steps", "Keypad steps for Baofeng, Quansheng, BTECH, Yaesu, Kenwood, AnyTone, TYT and GMRS radios, filled in for that repeater."),
+            ("CHIRP files", "Load nearby repeaters from a computer."),
+            ("Linked networks", "IRLP, AllStar, EchoLink and DMR details."),
+            ("Line of sight", "Coverage from terrain, with FCC tower heights."),
+        ],
+        steps=[
+            ("Find one", "Repeaters grouped on the map, colored by band.", "repeater-clusters"),
+            ("Program it", "Step-by-step keypad instructions for your radio.", "repeater-programming"),
+        ],
+        free=["OpenStreetMap repeaters", "Imported lists", "Line of sight and coverage", "FCC towers and your notes"],
+        paid=["HearHam state downloads", "Programming steps for popular radios", "CHIRP export", "Linked-network details"],
+        sources=["HearHam.com and its contributors", "FCC tower data", "OpenStreetMap"],
+        notes=["Check the repeater's current frequency, offset and tone before you transmit, and transmit only where your license allows."],
+        requires=["About 0.1 MB per state"],
+    ),
+    dict(
+        slug="plate-readers", group="layers", name="Plate reader map", short="Plate reader map",
+        price="Plate Reader Map", shot="plate-alerts",
+        tagline="Mapped license plate reader cameras on your map, which way they face, and alerts as you drive.",
+        stats=[(STATS["plates"], "mapped plate readers"), ("108,790", "Flock Safety cameras"), ("11", "makers identified")],
+        intro="Automated license plate readers log every car that passes. Volunteers have mapped where they are. "
+              "ImpacTAK puts that map on your phone, shows which way each camera faces, and can warn you as you approach one.",
+        gets=[
+            ("Every mapped camera", "135,323 fixed plate readers from OpenStreetMap, colored by maker: Flock Safety, Motorola, Genetec, Axis, Leonardo, Rekor and more."),
+            ("View cones", "Which way each camera faces, where it's mapped."),
+            ("Drive alerts", "A notification and an optional spoken warning as you approach one, even with the screen locked."),
+            ("Drive stats", "Cameras passed and alerts, kept on your phone."),
+        ],
+        steps=[("Set alerts", "Choose how far ahead to warn you and whether to speak it.", "plate-alerts")],
+        free=["The nearest mapped plate reader"],
+        paid=["Every mapped plate reader", "View cones", "Drive alerts with spoken warning", "Drive stats"],
+        sources=["OpenStreetMap (ODbL), mapped largely by DeFlock volunteers"],
+        notes=["The map shows only cameras volunteers have found and mapped. Many aren't.",
+               "Your location stays on your phone."],
+        requires=["About 0.5 MB per state"],
+    ),
+    dict(
+        slug="ballistics", group="tools", name="Ballistics", short="Ballistics",
+        price="Ballistics Pro", shot="ballistics",
+        tagline="A G1/G7 solver that puts the hold on the target you dropped on the map.",
+        stats=[(STATS["bullets"], "bullets from published libraries"), ("4", "makers: Sierra, Berger, Hornady, Barnes"), ("G1 + G7", "drag models")],
+        intro="A ballistic app that doesn't know where the target is makes you range, read angle and guess wind by hand. "
+              "ImpacTAK takes the target from the map, the terrain angle from elevation data and the wind from your "
+              "weather meter, then gives you the hold.",
+        gets=[
+            ("Published bullet libraries", "474 bullets from Sierra, Berger, Hornady and Barnes, with their G1 and G7 coefficients."),
+            ("Targets from the map", "Range, terrain angle, elevation and wind holds for every target you place."),
+            ("Live weather", "Wind, temperature, pressure and humidity from a Bluetooth weather meter such as Calypso."),
+            ("Dope tables", "Full tables to your chosen range, target cards and sharing with your team."),
+            ("Range rings", "Rings around you on the map."),
+        ],
+        steps=[
+            ("Drop targets", "Place targets on the map; each gets range, angle and holds.", "ballistics"),
+            ("Read the dope", "A full table for your load, out to the range you choose.", "dope"),
+        ],
+        free=["Full solutions out to 500 m"],
+        paid=["Solutions at every range", "Full dope tables", "Course of fire with live wind and angle"],
+        sources=["Bullet data published by Sierra, Berger, Hornady and Barnes"],
+        notes=["Confirm every solution on paper at known distances before relying on it."],
+        requires=["Optional: a Bluetooth weather meter such as Calypso"],
+    ),
+    dict(
+        slug="team-vitals", group="tools", name="Team vitals", short="Team vitals",
+        price="Team Vitals", shot="garmin",
+        tagline="See your whole team's heart rate and readings, and know when someone needs you.",
+        stats=[("Live", "heart rate on the roster"), ("3", "sources: Apple Watch, Garmin, Bluetooth straps"), ("Timed", "sharing that ends on its own")],
+        intro="Heat, altitude and exhaustion don't announce themselves. ImpacTAK shares each person's readings with the "
+              "team for a set time, so someone notices before it turns into an emergency.",
+        gets=[
+            ("Teammates' vitals", "Live heart rate, trend and readings for everyone on the roster."),
+            ("Alerts", "When a teammate goes critical or their signal goes stale."),
+            ("Watches and straps", "Apple Watch, Garmin watches through the ImpacTAK Vitals app, and Bluetooth chest straps."),
+            ("SOS", "From your phone or watch, to your team."),
+        ],
+        steps=[("Connect your watch", "Pick your Garmin or pair a strap; readings start flowing.", "garmin")],
+        free=["Your own readings", "Sharing them with your team", "SOS"],
+        paid=["Teammates' vitals on the roster", "Critical and stale alerts", "Bluetooth strap and Garmin broadcast heart rate"],
+        sources=["Apple Health", "Garmin Connect IQ app ImpacTAK Vitals", "Bluetooth heart rate straps"],
+        notes=["Not a medical device. Readings can be wrong or late."],
+        requires=["Apple Watch, a Garmin watch or a Bluetooth heart rate strap"],
+    ),
+    dict(
+        slug="direction-finding", group="tools", name="Direction finding", short="Direction finding",
+        price="Direction Finding", shot="map-tools",
+        tagline="Find a transmitter with your SDR node and the phone's compass.",
+        stats=[("Bearings", "crossed into a fix"), ("SDR", "RTL-SDR or HackRF on a node"), ("Practice", "mode with a simulated signal")],
+        intro="Finding a stuck mic, a lost beacon or an interfering transmitter means walking bearings and doing the "
+              "math in your head. ImpacTAK takes sweeps from an SDR on your node, crosses your bearings and draws the estimate.",
+        gets=[
+            ("Live sweeps", "Signal strength from an RTL-SDR or HackRF on your ImpacTAK node."),
+            ("Bearings to a fix", "Take bearings from several spots; they're crossed into an estimate."),
+            ("On the map", "Bearings and the estimate drawn where you can walk to them."),
+        ],
+        steps=[("Turn on Find signal", "Direction finding is a tile in Map tools.", "map-tools")],
+        free=["Practice mode with a simulated signal"],
+        paid=["Live signal sweeps from your SDR node", "Bearing crossing", "Bearings and estimate on the map"],
+        sources=["Your own SDR on an ImpacTAK node"],
+        notes=["Reflections off terrain and buildings throw bearings off. Take more of them from spread-out spots."],
+        requires=["An ImpacTAK node with an RTL-SDR or HackRF"],
+    ),
+]
+
+PLANS = [
+    ("Single feature", "$4.99", "one time", "Any one paid feature, yours for good."),
+    ("Pro monthly", "$3.99", "a month", "Every paid feature, billed monthly."),
+    ("Pro yearly", "$39.99", "a year", "Every paid feature, billed yearly. Best value."),
+    ("Lifetime", "$74.99", "once", "Every paid feature, one payment, map packs included."),
+]
