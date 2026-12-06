@@ -163,8 +163,8 @@ def home():
       <p class="fine">Free to download. Maps, team chat, push-to-talk and mesh radios are free; field layers and tools are $4.99 each or all in Pro.</p>
     </div>
     <div class="devices trio">
-      <div class="mac"><div class="screen"><img src="{shot(root, 'mac')}" alt="ImpacTAK on a Mac: the team map with layers and tools"></div><div class="base"></div></div>
-      <div class="phone"><img src="{shot(root, 'map')}" alt="Fire, police, ER, fuel and teammates on a satellite map"></div>
+      <div class="dev-mac"><img src="{root}assets/hero-mac.jpg" width="1200" height="800" alt="ImpacTAK on a MacBook Pro: the Denver map with emergency and fuel layers" style="-webkit-mask-image: url({root}assets/hero-mac-mask.png); mask-image: url({root}assets/hero-mac-mask.png)"></div>
+      <div class="dev-phone"><img src="{root}assets/hero-iphone.jpg" width="480" height="980" alt="ImpacTAK on iPhone: fire, police, ER, urgent care and fuel around you on a satellite map" style="-webkit-mask-image: url({root}assets/hero-iphone-mask.png); mask-image: url({root}assets/hero-iphone-mask.png)"></div>
     </div>
   </div>
 </div>
