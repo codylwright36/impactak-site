@@ -25,6 +25,16 @@ def shot(root, name):
     return f"{root}assets/screens/{name}.jpg"
 
 
+def media(root, name, alt="", lazy=False):
+    """A screenshot, or for "clip:<name>" a short silent recording of the app that plays when it's on screen."""
+    if name.startswith("clip:"):
+        clip = name[5:]
+        return (f'<video muted loop playsinline preload="none" data-src="{root}assets/clips/{clip}.mp4" '
+                f'poster="{root}assets/clips/{clip}.jpg" aria-label="{E(alt)}"></video>')
+    loading = ' loading="lazy"' if lazy else ""
+    return f'<img src="{shot(root, name)}" alt="{E(alt)}"{loading}>'
+
+
 def price_line(f):
     if f["price"] == C.FREE:
         return "<b>Included free</b> with ImpacTAK"
@@ -101,10 +111,10 @@ def footer(root):
 
 def walkthrough(root, steps):
     n = len(steps)
-    imgs = "".join(f'<img src="{shot(root, s[2])}" alt="">' for s in steps)
+    imgs = "".join(media(root, s[2]) for s in steps)
     items = "".join(
         f'<li><div class="count">{i + 1:02d} / {n:02d}<i></i></div><h3>{E(t)}</h3><p>{E(d)}</p>'
-        f'<div class="phone sm shot"><img src="{shot(root, img)}" alt="{E(t)}" loading="lazy"></div></li>'
+        f'<div class="phone sm shot">{media(root, img, t, lazy=True)}</div></li>'
         for i, (t, d, img) in enumerate(steps))
     return f'<div class="walk"><div class="stage"><div class="phone">{imgs}</div></div><ol>{items}</ol></div>'
 

@@ -227,7 +227,7 @@ FEATURES = [
     ),
     dict(
         slug="emergency", group="layers", name="Emergency services", short="Emergency services",
-        price="Emergency Services", shot="map",
+        price="Emergency Services", shot="emergency-map",
         tagline="Every hospital, ER, fire, police and EMS station on your map, offline.",
         stats=[(STATS["emergency"], "places"), ("51,877", "fire stations"), ("7,108", "hospitals")],
         intro="When something goes wrong far from town, the question is where the nearest real help is, and the phone "
@@ -239,7 +239,10 @@ FEATURES = [
             ("Nearest of each", "Distance and bearing to the nearest of every kind, with Call and Navigate."),
             ("Offline by state", "Downloaded by state, about 0.4 MB each, then works with no signal."),
         ],
-        steps=[("Turn on Emergency", "Places appear on the map, and Nearest lists the closest of each.", "map")],
+        steps=[
+            ("Turn on Emergency", "One tap in Map tools. Fire, police, hospitals, urgent care and EMS appear around you.", "clip:emergency"),
+            ("Open a place", "Distance and bearing from you, the address, and Navigate or Copy coordinates.", "emergency-card"),
+        ],
         free=["The nearest emergency room, always"],
         paid=["Every hospital, urgent care, fire, police, ambulance station and pharmacy", "Every Nearest row", "Place cards with Call and Navigate"],
         sources=["USGS National Structures Dataset", "CMS Hospital General Information", "OpenStreetMap (ODbL)"],
@@ -269,7 +272,7 @@ FEATURES = [
     ),
     dict(
         slug="fuel", group="layers", name="Fuel finder", short="Fuel finder",
-        price="Fuel Finder", shot="map",
+        price="Fuel Finder", shot="fuel-map",
         tagline="Gas, diesel, truck stops, propane, marine and aviation fuel on your map, offline.",
         stats=[(STATS["fuel"], "fuel stops"), ("106,515", "gas stations"), ("84,795", "EV chargers")],
         intro="Running dry in a truck, a boat or a plane ends the trip. ImpacTAK maps every kind of fuel, so the "
@@ -281,7 +284,10 @@ FEATURES = [
             ("Alternative fuels", "84,795 EV chargers, 4,932 E85 stations, biodiesel, renewable diesel, CNG, LNG and hydrogen."),
             ("Range calculator", "Vehicle range and generator runtime, free."),
         ],
-        steps=[("Find fuel", "The nearest fuel of each kind, with distance and bearing.", "map")],
+        steps=[
+            ("See every fuel stop", "Gas, diesel, truck stops and more, grouped when you zoom out.", "fuel-map"),
+            ("Open one", "Tap a stop for distance, bearing, address and fuel types, then Navigate.", "clip:fuel"),
+        ],
         free=["The vehicle range and generator runtime calculator"],
         paid=["Every fuel stop on the map", "Nearest fuel", "Place cards with hours and fuel types"],
         sources=["OpenStreetMap (ODbL)", "U.S. Department of Energy Alternative Fuels Data Center", "FAA NASR"],

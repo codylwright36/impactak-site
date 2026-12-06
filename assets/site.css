@@ -69,9 +69,9 @@ p { margin: 0; }
 .devices .phone:nth-child(2) { right: 0; top: 0; transform: rotate(3deg); }
 
 .phone { border-radius: 44px; padding: 9px; background: linear-gradient(145deg, #2a2b30, #111114); box-shadow: 0 0 0 1px #34363c, 0 40px 90px rgba(0, 0, 0, .75); }
-.phone img { border-radius: 36px; width: 100%; aspect-ratio: 1320 / 2868; object-fit: cover; background: #111; }
+.phone img, .phone video { display: block; border-radius: 36px; width: 100%; aspect-ratio: 1320 / 2868; object-fit: cover; background: #111; }
 .phone.sm { border-radius: 34px; padding: 7px; }
-.phone.sm img { border-radius: 28px; }
+.phone.sm img, .phone.sm video { border-radius: 28px; }
 
 /* Sections. */
 section { padding: 110px 0; border-top: 1px solid var(--line); }
@@ -110,10 +110,10 @@ section.tight { padding: 72px 0; }
 .walk { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
 .walk .stage { position: sticky; top: 110px; align-self: start; display: flex; justify-content: center; }
 .walk .stage .phone { width: 320px; position: relative; }
-.walk .stage .phone img { transition: opacity .45s ease; }
-.walk .stage .phone img + img { position: absolute; top: 9px; left: 9px; width: calc(100% - 18px); opacity: 0; }
-.walk .stage .phone img.on { opacity: 1; }
-.walk .stage .phone img.off { opacity: 0; }
+.walk .stage .phone img, .walk .stage .phone video { transition: opacity .45s ease; }
+.walk .stage .phone > :not(:first-child) { position: absolute; top: 9px; left: 9px; width: calc(100% - 18px); opacity: 0; }
+.walk .stage .phone .on { opacity: 1; }
+.walk .stage .phone .off { opacity: 0; }
 .walk ol { list-style: none; margin: 0; padding: 0; }
 .walk li { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; opacity: .35; transition: opacity .35s; }
 .walk li.active { opacity: 1; }
@@ -146,7 +146,7 @@ section.tight { padding: 72px 0; }
 .notes ul { margin: 0; padding-left: 18px; color: var(--dim); font-size: 15.5px; }
 .notes li { margin: 6px 0; }
 
-.price-pill { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--dim); font-size: 14px; }
+.price-pill { display: inline-block; margin-top: 26px; padding: 9px 16px; border: 1px solid var(--line-2); border-radius: 16px; color: var(--dim); font-size: 14px; line-height: 1.45; }
 .price-pill b { color: var(--text); }
 
 .crumbs { font: 500 13px/1 var(--mono); letter-spacing: .06em; color: var(--faint); margin-bottom: 26px; }
