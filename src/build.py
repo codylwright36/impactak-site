@@ -292,8 +292,8 @@ def home():
   <div class="wrap lock">
     {RADIO}
     <h2>Your radios connect <em>free</em>.</h2>
-    <p>Pair a Meshtastic or MeshCore radio, or a BTECH UV-PRO, at no charge. Positions and messages go over the air with no cell service, and land on the same map as your team.</p>
-    <div class="chips"><span>Meshtastic</span><span>MeshCore</span><span>BTECH UV-PRO</span></div>
+    <p>Pair a Meshtastic or MeshCore radio, an APRS radio such as the BTECH UV-PRO, or a Reticulum gateway, at no charge. Positions and messages go over the air with no cell service, and land on the same map as your team.</p>
+    <div class="chips"><span>Meshtastic</span><span>MeshCore</span><span>APRS</span><span>Reticulum</span></div>
     <p style="margin-top:26px"><a href="features/mesh/">See how radios work in ImpacTAK →</a></p>
   </div>
 </section>
@@ -458,7 +458,7 @@ def pricing():
   </div>
 </div>
 <section style="border-top:0;padding-top:30px"><div class="wrap">{plans_html()}<p class="muted" style="margin-top:18px;font-size:14px">U.S. prices. App Store pricing applies in other countries. Pro renews until you cancel in your Apple Account settings.</p>
-  <p style="margin-top:14px">Connecting your radios is always free: <a href="{root}features/mesh/">Meshtastic, MeshCore and the BTECH UV-PRO</a>, with no purchase or subscription.</p></div></section>
+  <p style="margin-top:14px">Connecting your radios is always free: <a href="{root}features/mesh/">Meshtastic, MeshCore, APRS and Reticulum</a>, with no purchase or subscription.</p></div></section>
 <section><div class="wrap">
   <div class="head"><span class="eyebrow">Feature by feature</span><h2>What's free, and what <em>each purchase adds</em>.</h2></div>
   <div class="matrix-wrap"><table class="matrix"><thead><tr><th>Feature</th><th>Purchase</th><th>Free</th><th>Unlocked</th></tr></thead><tbody>{rows}</tbody></table></div>

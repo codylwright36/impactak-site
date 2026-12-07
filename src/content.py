@@ -74,7 +74,7 @@ HOW = [
 FAQ = [
     ("When can I get ImpacTAK?", "Soon, on the App Store for iPhone and Mac. Join the launch list and we'll email you the day it's out."),
     ("Does it really work without cell service?", "Yes. Maps, directions and the place layers are downloaded ahead of time, and your team stays connected over a mesh radio, your own relay or a direct link between phones."),
-    ("Do I need a radio or other gear?", "No. Everything works on an iPhone by itself with a connection. A Meshtastic or MeshCore radio or a BTECH UV-PRO adds off-grid messaging, free."),
+    ("Do I need a radio or other gear?", "No. Everything works on an iPhone by itself with a connection. A Meshtastic or MeshCore radio, an APRS radio such as the BTECH UV-PRO, or a Reticulum gateway adds off-grid messaging, free."),
     ("What does it cost?", 'The app, maps, team chat, push-to-talk and radio connections are free. Field layers and tools are one-time purchases, or all of them with Pro. <a href="{root}pricing/">See pricing</a>.'),
     ("Does SOS call 911?", "No. ImpacTAK alerts and SOS go only to your own team. Call your local emergency number in an emergency."),
     ("Do I need an account?", "No. There's no account, no ads and no tracking. Your team's messages are encrypted end to end."),
@@ -121,14 +121,14 @@ FEATURES = [
     dict(
         slug="mesh", group="team", name="Mesh radios", short="Mesh radios",
         price=FREE, shot="mesh", tile_focus="center 30%", alt="Mesh radio traffic drawn between nodes across Colorado",
-        tagline="Meshtastic, MeshCore and the BTECH UV-PRO on your map, free, with no cell service at all.",
-        stats=[("Free", "Meshtastic, MeshCore and BTECH UV-PRO connections"), ("4", "protocols: TAK, APRS, LXMF, mesh"), ("Live", "packet traffic on the map")],
+        tagline="Meshtastic, MeshCore, APRS radios and Reticulum on your map, free, with no cell service at all.",
+        stats=[("Free", "Meshtastic, MeshCore, APRS and Reticulum connections"), ("4", "protocols: TAK, APRS, LXMF, mesh"), ("Live", "packet traffic on the map")],
         intro="LoRa mesh radios carry your team's positions and messages for miles with no towers, but their own apps "
               "show a list, not a picture. ImpacTAK pairs the radio over Bluetooth and draws the mesh on your map: who "
               "is heard, how well, and where the traffic flows.",
         gets=[
             ("Pair over Bluetooth", "Meshtastic and MeshCore radios connect from Settings, with TAK, APRS and LXMF traffic on the same map."),
-            ("BTECH UV-PRO", "APRS positions and messages over the radio's Bluetooth KISS link, plus its memory, power and signal from your phone."),
+            ("APRS radios", "Positions and messages from BTECH UV-PRO, GMRS-PRO and other Benshi radios over Bluetooth KISS, or any KISS TNC over TCP. On BTECH radios you also get channel, power and signal from your phone."),
             ("Live traffic", "Packets drawn between nodes as they're heard, with clustering, a time window and filters."),
             ("Mesh health", "Signal, battery and last heard for every node, and an alert when a repeater goes quiet."),
             ("Coverage planning", "Suggests where a new node would reach the most ground, from terrain."),
@@ -137,11 +137,11 @@ FEATURES = [
             ('Pick a mesh', "Your own radio, or a regional feed such as Colorado's.", 'connections'),
             ('Watch it live', "Packets drawn between nodes as they're heard, with the feed underneath.", 'clip:mesh'),
         ],
-        free=["Everything on this page, including Meshtastic, MeshCore and BTECH UV-PRO connections"], paid=[],
+        free=["Everything on this page, including Meshtastic, MeshCore, APRS and Reticulum connections"], paid=[],
         sources=["Your own radio, and public regional feeds such as CoreScope where available"],
         notes=["Mesh range depends on terrain, antennas and node placement.",
                "Public regional feeds show other people's traffic; your team's own channel stays encrypted."],
-        requires=["A Meshtastic or MeshCore radio with Bluetooth, or a BTECH UV-PRO"],
+        requires=["A Meshtastic or MeshCore radio, a Bluetooth KISS radio such as the BTECH UV-PRO, a KISS TNC, or a Reticulum gateway"],
     ),
     dict(
         slug="maps", group="map", name="Offline maps", short="Offline maps",
