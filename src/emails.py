@@ -23,7 +23,7 @@ IMG = os.path.join(OUT, "img")
 SITE = "https://getimpactak.com/"
 
 UNSUBSCRIBE = "{{ unsubscribe_url }}"      # the mailing service's unsubscribe merge tag
-ADDRESS = "Vaquero Technologies · [mailing address]"  # required: a street address or registered PO box
+ADDRESS = "Vaquero Technologies · P.O. Box 9082, Horseshoe Bay, TX 78675"
 
 ORANGE, ORANGE_TEXT = "#ff5200", "#ff6a26"
 BG, CARD, PANEL, LINE = "#000000", "#0c0c0e", "#141417", "#26272c"
