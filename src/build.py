@@ -229,7 +229,8 @@ def home():
     cells = "".join(f'<div><h3><a href="features/{f["slug"]}/" style="color:inherit">{E(f["short"])}</a></h3><p>{E(f["tagline"])}</p></div>' for f in rest)
     who = "".join(f'<a href="features/{slug}/"><b>{E(w)}</b><span>{E(d)}</span></a>' for w, d, slug in C.AUDIENCE)
     how = "".join(f'<li><span class="n">{i}</span><h3>{E(h)}</h3><p>{E(d)}</p></li>' for i, (h, d) in enumerate(C.HOW, 1))
-    faq = "".join(f'<details><summary>{E(q)}</summary><p>{a.format(root=root)}</p></details>' for q, a in C.FAQ)
+    faq = "".join(f'<details><summary>{E(q)}</summary>' + (f'<div class="answer">{a.format(root=root)}</div>' if "<ul>" in a
+                  else f'<p>{a.format(root=root)}</p>') + '</details>' for q, a in C.FAQ)
     day = [
         ("Plan the ground", "Save the area offline, drop points and routes, and share them with the team in one tap.", "clip:maps"),
         ("Move with no signal", "Turn-by-turn directions and rerouting from road packs on your phone.", "clip:navigation"),

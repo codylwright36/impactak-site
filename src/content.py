@@ -75,6 +75,21 @@ FAQ = [
     ("When can I get ImpacTAK?", "Soon, on the App Store for iPhone and Mac. Join the launch list and we'll email you the day it's out."),
     ("Does it really work without cell service?", "Yes. Maps, directions and the place layers are downloaded ahead of time, and your team stays connected over a mesh radio, your own relay or a direct link between phones."),
     ("Do I need a radio or other gear?", "No. Everything works on an iPhone by itself with a connection. A Meshtastic or MeshCore radio, an APRS radio such as the BTECH UV-PRO, UV-50PRO or Vero VR-N76, or a Reticulum gateway adds off-grid messaging, free."),
+    ("Which radios work with ImpacTAK?",
+     "Connecting a radio is always free."
+     "<ul>"
+     "<li><b>Mesh radios:</b> any Meshtastic or MeshCore radio with Bluetooth, such as RAK WisMesh, Heltec, LilyGO and "
+     "SenseCAP T1000-E. Meshtastic radios on your network connect over Wi-Fi too.</li>"
+     "<li><b>APRS over Bluetooth:</b> BTECH UV-PRO and UV-50PRO, Vero VR-N76 and VR-N7500, Radioddity GA-5WB, and any "
+     "radio connected to a Mobilinkd TNC3 or TNC4.</li>"
+     "<li><b>APRS over your network:</b> Direwolf or any other KISS TNC that serves TCP.</li>"
+     "<li><b>Reticulum:</b> LXMF messaging through a Reticulum gateway, which can bridge RNode LoRa radios.</li>"
+     "<li><b>Push-to-talk links:</b> Wi-Fi HaLow bridges and 2.4 or 5 GHz mesh nodes, plus Bluetooth PTT buttons "
+     "and wired PTT adapters.</li>"
+     "<li><b>Repeater programming steps:</b> Baofeng UV-5R and BF-F8HP, BTECH and other Benshi radios, Yaesu FT-60R, "
+     "Kenwood TH-D74, TH-D75 and TM-V71A, AnyTone AT-D878UV and AT-D578UV, Alinco DJ-MD5, GMRS radios from Midland, "
+     "Wouxun, Rocky Talkie and Cobra, and anything CHIRP supports.</li>"
+     "</ul>"),
     ("What does it cost?", 'The app, maps, team chat, push-to-talk and radio connections are free. Field layers and tools are one-time purchases, or all of them with Pro. <a href="{root}pricing/">See pricing</a>.'),
     ("Does SOS call 911?", "No. ImpacTAK alerts and SOS go only to your own team. Call your local emergency number in an emergency."),
     ("Do I need an account?", "No. There's no account, no ads and no tracking. Your team's messages are encrypted end to end."),

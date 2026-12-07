@@ -270,6 +270,10 @@ footer .legal { grid-column: 1 / -1; color: var(--faint); font-size: 13px; borde
 .faq summary::after { content: "+"; position: absolute; right: 4px; top: 16px; font-size: 24px; color: var(--accent-text); font-weight: 400; }
 .faq details[open] summary::after { content: "−"; }
 .faq details p { color: var(--dim); padding: 0 0 22px; max-width: 40em; }
+.faq details .answer { color: var(--dim); padding: 0 0 22px; max-width: 40em; }
+.faq .answer ul { margin: 10px 0 0; padding-left: 1.2em; }
+.faq .answer li { margin: 8px 0; }
+.faq .answer b { color: var(--text, inherit); font-weight: 600; }
 
 /* Support page. */
 .toc { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 20px 24px; margin: 28px 0; }
