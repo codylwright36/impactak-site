@@ -18,9 +18,9 @@ INSTAGRAM_HANDLE = "@getimpactak"
 # handle had to differ); only live ones are linked from the site, the emails and the Organization data.
 SOCIAL = [
     dict(name="Instagram", url=INSTAGRAM, live=True),
-    dict(name="YouTube", url="https://www.youtube.com/@getimpactak", live=False),
+    dict(name="YouTube", url="https://www.youtube.com/@getimpactak", live=True),
     dict(name="TikTok", url="https://www.tiktok.com/@getimpactak", live=False),
-    dict(name="Facebook", url="https://www.facebook.com/getimpactak", live=False),
+    dict(name="Facebook", url="https://www.facebook.com/getimpactak", live=True),
     dict(name="X", url="https://x.com/getimpactak", live=False),
     dict(name="Threads", url="https://www.threads.net/@getimpactak", live=False),
     dict(name="Bluesky", url="https://bsky.app/profile/getimpactak.com", live=False),
@@ -182,7 +182,7 @@ FEATURES = [
         ],
         steps=[
             ('Open Map tools', 'Every layer and tool in one sheet. Tap to turn on, hold for settings.', 'map-tools'),
-            ('Tilt into 3D', 'Two fingers tilt the map over the terrain.', 'clip:maps'),
+            ('Drop points and draw a route', 'Pan to place each point. Every leg and the total distance show as you go.', 'clip:maps'),
             ('Go dark', 'Night mode turns the whole app red for low light.', 'night'),
         ],
         free=["Offline maps of any area up to 250 km", "Every planning tool on this page"],

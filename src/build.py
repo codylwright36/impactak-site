@@ -91,13 +91,26 @@ INSTAGRAM_ICON = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="
                   '<circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>')
 
 
+_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">'
+# Outline icons for the footer's profile row; a profile without one shows its name.
+SOCIAL_ICONS = {
+    "Instagram": INSTAGRAM_ICON.replace('width="18" height="18"', 'width="20" height="20"'),
+    "YouTube": _SVG + '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
+    "Facebook": _SVG + '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg>',
+}
+
+
 def social_links():
     """Instagram with its icon when it's the only profile; once there are more, a row of names after the handle."""
     live = C.SOCIAL_LIVE
     if len(live) == 1:
         return f'<a class="social" href="{live[0]["url"]}" rel="me">{INSTAGRAM_ICON}<span>{C.INSTAGRAM_HANDLE} on {live[0]["name"]}</span></a>'
-    names = " · ".join(f'<a href="{x["url"]}" rel="me">{x["name"]}</a>' for x in live)
-    return f'<span class="social-row">Follow {C.INSTAGRAM_HANDLE}: {names}</span>'
+    def link(x):
+        icon = SOCIAL_ICONS.get(x["name"])
+        body = icon if icon else x["name"]
+        return f'<a href="{x["url"]}" rel="me" aria-label="{C.INSTAGRAM_HANDLE} on {x["name"]}" title="{x["name"]}">{body}</a>'
+    return (f'<span class="social-row"><span>Follow {C.INSTAGRAM_HANDLE}</span>'
+            f'<span class="social-icons">{"".join(link(x) for x in live)}</span></span>')
 
 
 def organization_head():
