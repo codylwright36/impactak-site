@@ -91,9 +91,18 @@ INSTAGRAM_ICON = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="
                   '<circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>')
 
 
+def social_links():
+    """Instagram with its icon when it's the only profile; once there are more, a row of names after the handle."""
+    live = C.SOCIAL_LIVE
+    if len(live) == 1:
+        return f'<a class="social" href="{live[0]["url"]}" rel="me">{INSTAGRAM_ICON}<span>{C.INSTAGRAM_HANDLE} on {live[0]["name"]}</span></a>'
+    names = " · ".join(f'<a href="{x["url"]}" rel="me">{x["name"]}</a>' for x in live)
+    return f'<span class="social-row">Follow {C.INSTAGRAM_HANDLE}: {names}</span>'
+
+
 def organization_head():
     org = {"@context": "https://schema.org", "@type": "Organization", "name": "ImpacTAK", "url": SITE,
-           "logo": SITE + "/assets/icon.png", "email": C.CONTACT, "sameAs": [C.INSTAGRAM],
+           "logo": SITE + "/assets/icon.png", "email": C.CONTACT, "sameAs": [x["url"] for x in C.SOCIAL_LIVE],
            "parentOrganization": {"@type": "Organization", "name": "Vaquero Technologies"}}
     return f'<script type="application/ld+json">{json.dumps(org)}</script>\n'
 
@@ -178,7 +187,7 @@ def footer(root):
       <a class="brand" href="{root}"><img src="{root}assets/icon.png" alt="">ImpacTAK</a>
       <p style="margin-top:16px;max-width:26em">Team maps, push-to-talk and field tools for iPhone that work with or without signal.</p>
       <p style="margin-top:18px">{f'<a class="button small" href="{C.APP_STORE}">{APPLE}Download on the App Store</a>' if C.LAUNCHED else f'<a class="button small" href="#notify">Get notified at launch</a>'}</p>
-      <p style="margin-top:14px"><a class="social" href="{C.INSTAGRAM}" rel="me">{INSTAGRAM_ICON}<span>{C.INSTAGRAM_HANDLE} on Instagram</span></a></p>
+      <p style="margin-top:14px">{social_links()}</p>
     </div>
     <div><h4>Team and maps</h4>{links({"team", "map"})}</div>
     <div><h4>Around you and tools</h4>{links({"awareness", "tools"})}</div>

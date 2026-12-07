@@ -14,6 +14,21 @@ APP_STORE = f"https://apps.apple.com/app/id{APP_STORE_ID}"
 CONTACT = "support@getimpactak.com"
 INSTAGRAM = "https://www.instagram.com/getimpactak/"
 INSTAGRAM_HANDLE = "@getimpactak"
+# Every profile, in the order shown in the footer. Set live=True once the account exists (and fix the URL if the
+# handle had to differ); only live ones are linked from the site, the emails and the Organization data.
+SOCIAL = [
+    dict(name="Instagram", url=INSTAGRAM, live=True),
+    dict(name="YouTube", url="https://www.youtube.com/@getimpactak", live=False),
+    dict(name="TikTok", url="https://www.tiktok.com/@getimpactak", live=False),
+    dict(name="Facebook", url="https://www.facebook.com/getimpactak", live=False),
+    dict(name="X", url="https://x.com/getimpactak", live=False),
+    dict(name="Threads", url="https://www.threads.net/@getimpactak", live=False),
+    dict(name="Bluesky", url="https://bsky.app/profile/getimpactak.com", live=False),
+    dict(name="LinkedIn", url="https://www.linkedin.com/company/getimpactak", live=False),
+    dict(name="Reddit", url="https://www.reddit.com/user/getimpactak", live=False),
+    dict(name="Discord", url="", live=False),   # paste the permanent invite link
+]
+SOCIAL_LIVE = [x for x in SOCIAL if x["live"] and x["url"]]
 # Where the launch list form posts {"email": ..., "source": ...} as JSON. Left empty, the form opens a ready-to-send
 # email to CONTACT instead, so sign-ups still arrive before a list service is connected.
 WAITLIST_ENDPOINT = ""
