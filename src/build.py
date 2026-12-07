@@ -86,6 +86,18 @@ def og_image(slug):
     return f"{SITE}/assets/og/{slug}.jpg" if (ROOT / "assets" / "og" / f"{slug}.jpg").exists() else f"{SITE}/assets/icon.png"
 
 
+INSTAGRAM_ICON = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">'
+                  '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>'
+                  '<circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>')
+
+
+def organization_head():
+    org = {"@context": "https://schema.org", "@type": "Organization", "name": "ImpacTAK", "url": SITE,
+           "logo": SITE + "/assets/icon.png", "email": C.CONTACT, "sameAs": [C.INSTAGRAM],
+           "parentOrganization": {"@type": "Organization", "name": "Vaquero Technologies"}}
+    return f'<script type="application/ld+json">{json.dumps(org)}</script>\n'
+
+
 def launch_head():
     if not C.LAUNCHED:
         return ""
@@ -125,7 +137,7 @@ def page(title, description, root, body, og="home", band=True):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-{launch_head()}
+{organization_head() if root == '' else ''}{launch_head()}
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="{root}assets/icon.png">
 <link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
@@ -166,6 +178,7 @@ def footer(root):
       <a class="brand" href="{root}"><img src="{root}assets/icon.png" alt="">ImpacTAK</a>
       <p style="margin-top:16px;max-width:26em">Team maps, push-to-talk and field tools for iPhone that work with or without signal.</p>
       <p style="margin-top:18px">{f'<a class="button small" href="{C.APP_STORE}">{APPLE}Download on the App Store</a>' if C.LAUNCHED else f'<a class="button small" href="#notify">Get notified at launch</a>'}</p>
+      <p style="margin-top:14px"><a class="social" href="{C.INSTAGRAM}" rel="me">{INSTAGRAM_ICON}<span>{C.INSTAGRAM_HANDLE} on Instagram</span></a></p>
     </div>
     <div><h4>Team and maps</h4>{links({"team", "map"})}</div>
     <div><h4>Around you and tools</h4>{links({"awareness", "tools"})}</div>

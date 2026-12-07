@@ -12,6 +12,8 @@ LAUNCHED = False
 APP_STORE_ID = "6840101503"
 APP_STORE = f"https://apps.apple.com/app/id{APP_STORE_ID}"
 CONTACT = "support@getimpactak.com"
+INSTAGRAM = "https://www.instagram.com/getimpactak/"
+INSTAGRAM_HANDLE = "@getimpactak"
 # Where the launch list form posts {"email": ..., "source": ...} as JSON. Left empty, the form opens a ready-to-send
 # email to CONTACT instead, so sign-ups still arrive before a list service is connected.
 WAITLIST_ENDPOINT = ""

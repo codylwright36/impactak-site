@@ -222,6 +222,8 @@ footer a { display: block; color: var(--dim); margin: 7px 0; }
 footer a:hover { color: var(--text); }
 footer a.button { display: inline-flex; white-space: nowrap; color: #fff; margin: 0; }
 footer a.button:hover { color: #fff; }
+footer a.social { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+footer a.social svg { flex: none; }
 footer .legal { grid-column: 1 / -1; color: var(--faint); font-size: 13px; border-top: 1px solid var(--line); padding-top: 26px; margin-top: 8px; }
 
 

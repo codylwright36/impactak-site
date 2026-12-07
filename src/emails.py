@@ -14,7 +14,7 @@ required in marketing email by US law). Set both below once the service is chose
 import html, os, sys
 from urllib.parse import quote
 
-from content import FEATURES, STATS, HOW, APP_STORE, CONTACT, LAUNCHED
+from content import FEATURES, STATS, HOW, APP_STORE, CONTACT, LAUNCHED, INSTAGRAM, INSTAGRAM_HANDLE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
@@ -189,7 +189,7 @@ def shell(subject, preheader, rows, campaign, why):
       <p style="margin:0;">{why} Questions? Just reply, or write to <a href="mailto:{CONTACT}" style="color:{DIM};">{CONTACT}</a>.</p>
       <p style="margin:12px 0 0;">ImpacTAK team alerts and SOS go only to your team; they do not contact emergency services.</p>
       <p style="margin:12px 0 0;">{e(ADDRESS)}</p>
-      <p style="margin:12px 0 0;"><a href="{UNSUBSCRIBE}" style="color:{DIM};">Unsubscribe</a> &nbsp;·&nbsp; <a href="{link('privacy/', campaign)}" style="color:{DIM};">Privacy</a> &nbsp;·&nbsp; <a href="{link('', campaign)}" style="color:{DIM};">getimpactak.com</a></p>
+      <p style="margin:12px 0 0;"><a href="{UNSUBSCRIBE}" style="color:{DIM};">Unsubscribe</a> &nbsp;·&nbsp; <a href="{link('privacy/', campaign)}" style="color:{DIM};">Privacy</a> &nbsp;·&nbsp; <a href="{link('', campaign)}" style="color:{DIM};">getimpactak.com</a> &nbsp;·&nbsp; <a href="{INSTAGRAM}" style="color:{DIM};">Instagram {INSTAGRAM_HANDLE}</a></p>
     </td></tr>
   </table>
 </td></tr></table>
