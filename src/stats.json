@@ -1,6 +1,6 @@
 {
  "water": 1776125,
- "fuel": 209285,
+ "fuel": 208971,
  "plates": 135323,
  "emergency": 107794,
  "cameras": 25727,
@@ -9,7 +9,7 @@
  "cameras_still": 17211,
  "fire_stations": 51877,
  "hospitals": 7217,
- "gas_stations": 104800,
+ "gas_stations": 104501,
  "ev_chargers": 84795,
  "truck_stops": 3545,
  "airports_fuel": 3247,
@@ -21,8 +21,8 @@
  "police": 18197,
  "ambulance": 6910,
  "pharmacies": 20707,
- "propane": 3585,
- "marine_fuel": 385,
+ "propane": 3580,
+ "marine_fuel": 375,
  "e85": 4932,
  "states": 51,
  "ballistics": {
