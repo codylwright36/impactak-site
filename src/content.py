@@ -182,7 +182,9 @@ FEATURES = [
         ],
         steps=[
             ('Open Map tools', 'Every layer and tool in one sheet. Tap to turn on, hold for settings.', 'map-tools'),
-            ('Drop points, draw a route, mark the ground', 'Pan to place each point and every leg shows its distance. Add a phase line and a no-go area, which shows its acreage.', 'clip:maps'),
+            ('Drop points and draw a route', 'Pan to place each point. Every leg and the total distance show as you go.', 'clip:maps'),
+            ('Draw a phase line', 'Set the two ends and it labels itself PL 1, PL 2 and on, with its length.', 'clip:maps-phase'),
+            ('Mark a no-go area', 'Place the corners and it fills in red with its acreage, so nobody wanders in.', 'clip:maps-nogo'),
             ('Go dark', 'Night mode turns the whole app red for low light.', 'night'),
         ],
         free=["Offline maps of any area up to 250 km", "Every planning tool on this page"],
