@@ -245,7 +245,7 @@ def home():
     faq = "".join(f'<details><summary>{E(q)}</summary>' + (f'<div class="answer">{a.format(root=root)}</div>' if "<ul>" in a
                   else f'<p>{a.format(root=root)}</p>') + '</details>' for q, a in C.FAQ)
     day = [
-        ("Plan the ground", "Save the area offline, drop points and routes, and share them with the team in one tap.", "clip:maps"),
+        ("Plan the ground", "Save the area offline, drop points and routes, and share them with the team in one tap.", "clip:maps-route"),
         ("Move with no signal", "Turn-by-turn directions and rerouting from road packs on your phone.", "clip:navigation"),
         ("Stay on one channel", "Push-to-talk and encrypted chat over your relay, a mesh radio or a direct link.", "clip:team"),
         ("Watch the sky", "Aircraft and Remote ID drones around you, live on the map.", "clip:aircraft"),
