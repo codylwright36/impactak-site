@@ -66,13 +66,14 @@ FEATURES = [
     dict(
         slug="mesh", group="team", name="Mesh radios", short="Mesh radios",
         price=FREE, shot="mesh",
-        tagline="Meshtastic and MeshCore on the map, with no cell service at all.",
-        stats=[("2", "radio families: Meshtastic and MeshCore"), ("4", "protocols: TAK, APRS, LXMF, mesh"), ("Live", "packet traffic on the map")],
+        tagline="Meshtastic, MeshCore and the BTECH UV-PRO on your map, free, with no cell service at all.",
+        stats=[("Free", "Meshtastic, MeshCore and BTECH UV-PRO connections"), ("4", "protocols: TAK, APRS, LXMF, mesh"), ("Live", "packet traffic on the map")],
         intro="LoRa mesh radios carry your team's positions and messages for miles with no towers, but their own apps "
               "show a list, not a picture. ImpacTAK pairs the radio over Bluetooth and draws the mesh on your map: who "
               "is heard, how well, and where the traffic flows.",
         gets=[
             ("Pair over Bluetooth", "Meshtastic and MeshCore radios connect from Settings, with TAK, APRS and LXMF traffic on the same map."),
+            ("BTECH UV-PRO", "APRS positions and messages over the radio's Bluetooth KISS link, plus its memory, power and signal from your phone."),
             ("Live traffic", "Packets drawn between nodes as they're heard, with clustering, a time window and filters."),
             ("Mesh health", "Signal, battery and last heard for every node, and an alert when a repeater goes quiet."),
             ("Coverage planning", "Suggests where a new node would reach the most ground, from terrain."),
@@ -81,11 +82,11 @@ FEATURES = [
             ('Pick a mesh', "Your own radio, or a regional feed such as Colorado's.", 'connections'),
             ('Watch it live', "Packets drawn between nodes as they're heard, with the feed underneath.", 'clip:mesh'),
         ],
-        free=["Everything on this page"], paid=[],
+        free=["Everything on this page, including Meshtastic, MeshCore and BTECH UV-PRO connections"], paid=[],
         sources=["Your own radio, and public regional feeds such as CoreScope where available"],
         notes=["Mesh range depends on terrain, antennas and node placement.",
                "Public regional feeds show other people's traffic; your team's own channel stays encrypted."],
-        requires=["A Meshtastic or MeshCore radio with Bluetooth"],
+        requires=["A Meshtastic or MeshCore radio with Bluetooth, or a BTECH UV-PRO"],
     ),
     dict(
         slug="maps", group="map", name="Offline maps", short="Offline maps",

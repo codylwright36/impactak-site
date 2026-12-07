@@ -20,6 +20,8 @@ BY_SLUG = {f["slug"]: f for f in C.FEATURES}
 APPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.84.86-3.6 2.18-1.54 2.67-.39 6.62 1.1 8.79.73 1.06 1.6 2.25 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.53zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg>'
 LOCK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8a5.2 5.2 0 0 0-5.2 5.2v3H6a2.2 2.2 0 0 0-2.2 2.2v8.6A2.2 2.2 0 0 0 6 23h12a2.2 2.2 0 0 0 2.2-2.2v-8.6A2.2 2.2 0 0 0 18 10h-.8V7A5.2 5.2 0 0 0 12 1.8zm-3.2 5.2a3.2 3.2 0 1 1 6.4 0v3H8.8V7z"/></svg>'
 
+RADIO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 13v9M9 22h6"/><circle cx="12" cy="10" r="2.2" fill="currentColor" stroke="none"/><path d="M8.2 6.2a5.4 5.4 0 0 0 0 7.6M15.8 6.2a5.4 5.4 0 0 1 0 7.6M5.4 3.4a9.4 9.4 0 0 0 0 13.2M18.6 3.4a9.4 9.4 0 0 1 0 13.2"/></svg>'
+
 
 def shot(root, name):
     return f"{root}assets/screens/{name}.jpg"
@@ -160,7 +162,7 @@ def home():
       <p class="lead">ImpacTAK is a field app for iPhone and Mac: offline maps and turn-by-turn, encrypted team chat and push-to-talk, mesh radios, ballistics, live drone video, and millions of mapped places you need when things go sideways.</p>
       <div class="cta"><a class="button" href="{C.APP_STORE}">{APPLE}Download on the App Store</a><a class="button ghost" href="features/">See every feature</a></div>
       <div class="platforms"><span>iPhone</span><span>Mac</span></div>
-      <p class="fine">Free to download. Maps, team chat, push-to-talk and mesh radios are free; field layers and tools are $4.99 each or all in Pro.</p>
+      <p class="fine">Free to download. Maps, team chat, push-to-talk and radio connections (Meshtastic, MeshCore and the BTECH UV-PRO) are free; field layers and tools are $4.99 each or all in Pro.</p>
     </div>
     <div class="devices trio">
       <div class="dev-mac"><img src="{root}assets/hero-mac.jpg" width="1200" height="800" alt="ImpacTAK on a MacBook Pro: the Denver map with emergency and fuel layers" style="-webkit-mask-image: url({root}assets/hero-mac-mask.png); mask-image: url({root}assets/hero-mac-mask.png)"></div>
@@ -185,6 +187,16 @@ def home():
   <div class="wrap">
     <div class="head"><span class="eyebrow">A day in the field</span><h2>From plan to shot, <em>on one map</em>.</h2></div>
     {walkthrough(root, day)}
+  </div>
+</section>
+
+<section class="topo dim">
+  <div class="wrap lock">
+    {RADIO}
+    <h2>Your radios connect <em>free</em>.</h2>
+    <p>Pair a Meshtastic or MeshCore radio, or a BTECH UV-PRO, at no charge. Positions and messages go over the air with no cell service, and land on the same map as your team.</p>
+    <div class="chips"><span>Meshtastic</span><span>MeshCore</span><span>BTECH UV-PRO</span></div>
+    <p style="margin-top:26px"><a href="features/mesh/">See how radios work in ImpacTAK →</a></p>
   </div>
 </section>
 
@@ -344,7 +356,8 @@ def pricing():
     <p class="lead">The app is free. Each field layer and tool is a one-time $4.99, or ImpacTAK Pro unlocks every one of them, including features added later. Family Sharing works for every purchase.</p>
   </div>
 </div>
-<section style="border-top:0;padding-top:30px"><div class="wrap">{plans_html()}<p class="muted" style="margin-top:18px;font-size:14px">U.S. prices. App Store pricing applies in other countries. Pro renews until you cancel in your Apple Account settings.</p></div></section>
+<section style="border-top:0;padding-top:30px"><div class="wrap">{plans_html()}<p class="muted" style="margin-top:18px;font-size:14px">U.S. prices. App Store pricing applies in other countries. Pro renews until you cancel in your Apple Account settings.</p>
+  <p style="margin-top:14px">Connecting your radios is always free: <a href="{root}features/mesh/">Meshtastic, MeshCore and the BTECH UV-PRO</a>, with no purchase or subscription.</p></div></section>
 <section><div class="wrap">
   <div class="head"><span class="eyebrow">Feature by feature</span><h2>What's free, and what <em>each purchase adds</em>.</h2></div>
   <div style="overflow-x:auto"><table class="matrix"><thead><tr><th>Feature</th><th>Purchase</th><th>Free</th><th>Unlocked</th></tr></thead><tbody>{rows}</tbody></table></div>
