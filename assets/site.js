@@ -34,9 +34,15 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       button.disabled = true;
       try {
-        const r = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" },
-                                          body: JSON.stringify({ email, source: form.dataset.source }) });
-        if (!r.ok) throw new Error(r.status);
+        if (/\/\/app\.(kit|convertkit)\.com\/forms\//.test(endpoint)) {
+          // Kit's form endpoint takes a plain form post; its reply can't be read cross-site, so a sent request counts.
+          const data = new URLSearchParams({ email_address: email, "fields[source]": form.dataset.source });
+          await fetch(endpoint, { method: "POST", mode: "no-cors", body: data });
+        } else {
+          const r = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" },
+                                            body: JSON.stringify({ email, source: form.dataset.source }) });
+          if (!r.ok) throw new Error(r.status);
+        }
         form.classList.add("done");
         note.textContent = "You're on the list. We'll email you the day ImpacTAK is out.";
       } catch (e) {

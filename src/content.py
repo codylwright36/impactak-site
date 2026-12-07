@@ -32,6 +32,12 @@ SOCIAL_LIVE = [x for x in SOCIAL if x["live"] and x["url"]]
 # Where the launch list form posts {"email": ..., "source": ...} as JSON. Left empty, the form opens a ready-to-send
 # email to CONTACT instead, so sign-ups still arrive before a list service is connected.
 WAITLIST_ENDPOINT = ""
+# Kit (the mailing service): paste the number of the Kit form for the launch list (Kit → Grow → Landing Pages & Forms →
+# the form → its URL or embed code shows /forms/<number>). Set, it wins over WAITLIST_ENDPOINT and sign-ups go straight
+# into Kit; the source page goes in as the custom field "source" if you create that field in Kit.
+KIT_FORM_ID = "10298159"
+if KIT_FORM_ID:
+    WAITLIST_ENDPOINT = f"https://app.kit.com/forms/{KIT_FORM_ID}/subscriptions"
 
 _RAW = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "stats.json")))
 LIB = _RAW["ballistics"]
