@@ -182,7 +182,7 @@ FEATURES = [
         ],
         steps=[
             ('Open Map tools', 'Every layer and tool in one sheet. Tap to turn on, hold for settings.', 'map-tools'),
-            ('Drop points and draw a route', 'Pan to place each point. Every leg and the total distance show as you go.', 'clip:maps'),
+            ('Drop points, draw a route, mark the ground', 'Pan to place each point and every leg shows its distance. Add a phase line and a no-go area, which shows its acreage.', 'clip:maps'),
             ('Go dark', 'Night mode turns the whole app red for low light.', 'night'),
         ],
         free=["Offline maps of any area up to 250 km", "Every planning tool on this page"],
