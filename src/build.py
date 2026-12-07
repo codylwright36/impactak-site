@@ -292,7 +292,7 @@ def home():
   <div class="wrap lock">
     {RADIO}
     <h2>Your radios connect <em>free</em>.</h2>
-    <p>Pair a Meshtastic or MeshCore radio, an APRS radio such as the BTECH UV-PRO, or a Reticulum gateway, at no charge. Positions and messages go over the air with no cell service, and land on the same map as your team.</p>
+    <p>Pair a Meshtastic or MeshCore radio, an APRS radio such as the BTECH UV-PRO, UV-50PRO or Vero VR-N76, or a Reticulum gateway, at no charge. Positions and messages go over the air with no cell service, and land on the same map as your team.</p>
     <div class="chips"><span>Meshtastic</span><span>MeshCore</span><span>APRS</span><span>Reticulum</span></div>
     <p style="margin-top:26px"><a href="features/mesh/">See how radios work in ImpacTAK →</a></p>
   </div>
