@@ -1,22 +1,26 @@
 """Everything the site says, in one place. build.py turns it into pages.
 
-Counts come from the ImpacTAK content server catalog (layers/*) and the app's own data, read 2026-12-05. Update them
-here when the data is rebuilt; every page that shows a number reads it from STATS.
+Every number comes from stats.json (shared with the Instagram reels). Run `python src/update_stats.py` to recount the
+bullet library from the app's own data; catalog counts (water, fuel, ...) are edited in stats.json when the content
+server catalog is rebuilt. Never type a count into this file.
 """
+import json as _json, os as _os
 
 APP_STORE = "https://apps.apple.com/app/id6840101503"
 CONTACT = "support@getimpactak.com"
 
-STATS = {
-    "water": "1,776,126",
-    "fuel": "211,174",
-    "plates": "135,323",
-    "emergency": "107,664",
-    "cameras": "25,727",
-    "repeaters": "14,112",
-    "states": "50 + DC",
-    "bullets": "474",
-}
+_RAW = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "stats.json")))
+LIB = _RAW["ballistics"]
+STATS = {k: f"{v:,}" for k, v in _RAW.items() if isinstance(v, int)}
+STATS.update(states="50 + DC", bullets=f"{LIB['bullets']:,}", loads=f"{LIB['factory_loads']:,}",
+             library=f"{LIB['total']:,}", makers=str(LIB["makers"]))
+
+
+def _list(names):
+    return ", ".join(names[:-1]) + " and " + names[-1]
+
+
+MAKERS = _list(LIB["maker_names"])
 
 GROUPS = [
     ("team", "Team"),
@@ -210,7 +214,7 @@ FEATURES = [
         slug="cameras", group="awareness", name="Live cameras", short="Live cameras",
         price="Live Cameras", shot="cameras-map",
         tagline="Road, park and scenic cameras on your map, pointed the right way.",
-        stats=[(STATS["cameras"], "camera views"), ("7,981", "live video streams"), ("17,211", "still cameras that refresh")],
+        stats=[(STATS["cameras"], "camera views"), (STATS["cameras_live"], "live video streams"), (STATS["cameras_still"], "still cameras that refresh")],
         intro="Before you drive a pass or a flooded road, you want to see it. State DOTs, parks and weather networks "
               "publish thousands of cameras on hundreds of websites. ImpacTAK puts them on one map, with which way each one looks.",
         gets=[
@@ -233,13 +237,13 @@ FEATURES = [
         slug="emergency", group="layers", name="Emergency services", short="Emergency services",
         price="Emergency Services", shot="emergency-map",
         tagline="Every hospital, ER, fire, police and EMS station on your map, offline.",
-        stats=[(STATS["emergency"], "places"), ("51,877", "fire stations"), ("7,108", "hospitals")],
+        stats=[(STATS["emergency"], "places"), (STATS["fire_stations"], "fire stations"), (STATS["hospitals"], "hospitals")],
         intro="When something goes wrong far from town, the question is where the nearest real help is, and the phone "
               "usually has no signal to answer it. ImpacTAK downloads every emergency service in your state ahead of time.",
         gets=[
-            ("Hospitals with ER status", "Hospitals marked by whether they run an emergency room, plus 2,911 urgent care clinics."),
-            ("Fire, police and EMS", "51,877 fire stations, 18,197 police stations and 6,910 ambulance stations."),
-            ("Pharmacies", "20,661 pharmacies."),
+            ("Hospitals with ER status", f"Hospitals marked by whether they run an emergency room, plus {STATS['urgent_care']} urgent care clinics."),
+            ("Fire, police and EMS", f"{STATS['fire_stations']} fire stations, {STATS['police']} police stations and {STATS['ambulance']} ambulance stations."),
+            ("Pharmacies", f"{STATS['pharmacies']} pharmacies."),
             ("Nearest of each", "Distance and bearing to the nearest of every kind, with Call and Navigate."),
             ("Offline by state", "Downloaded by state, about 0.4 MB each, then works with no signal."),
         ],
@@ -282,14 +286,14 @@ FEATURES = [
         slug="fuel", group="layers", name="Fuel finder", short="Fuel finder",
         price="Fuel Finder", shot="fuel-map",
         tagline="Gas, diesel, truck stops, propane, marine and aviation fuel on your map, offline.",
-        stats=[(STATS["fuel"], "fuel stops"), ("106,515", "gas stations"), ("84,795", "EV chargers")],
+        stats=[(STATS["fuel"], "fuel stops"), (STATS["gas_stations"], "gas stations"), (STATS["ev_chargers"], "EV chargers")],
         intro="Running dry in a truck, a boat or a plane ends the trip. ImpacTAK maps every kind of fuel, so the "
               "nearest diesel, propane fill or Jet A is a tap away with no signal.",
         gets=[
-            ("Gas and diesel", "106,515 gas stations, with diesel marked, and 3,549 truck stops."),
-            ("Propane and marine", "3,624 propane fills and 516 marine fuel docks."),
-            ("Aviation", "Avgas and Jet A at 3,247 public airports, with attended hours."),
-            ("Alternative fuels", "84,795 EV chargers, 4,932 E85 stations, biodiesel, renewable diesel, CNG, LNG and hydrogen."),
+            ("Gas and diesel", f"{STATS['gas_stations']} gas stations, with diesel marked, and {STATS['truck_stops']} truck stops."),
+            ("Propane and marine", f"{STATS['propane']} propane fills and {STATS['marine_fuel']} marine fuel docks."),
+            ("Aviation", f"Avgas and Jet A at {STATS['airports_fuel']} public airports, with attended hours."),
+            ("Alternative fuels", f"{STATS['ev_chargers']} EV chargers, {STATS['e85']} E85 stations, biodiesel, renewable diesel, CNG, LNG and hydrogen."),
             ("Range calculator", "Vehicle range and generator runtime, free."),
         ],
         steps=[
@@ -306,11 +310,11 @@ FEATURES = [
         slug="repeaters", group="layers", name="Repeater directory", short="Repeater directory",
         price="Repeater Directory", shot="repeaters-map",
         tagline="Every listed repeater in your state, offline, with steps to program your radio.",
-        stats=[(STATS["repeaters"], "repeaters and linked nodes"), ("10,983", "analog FM repeaters"), ("3,066", "digital repeaters")],
+        stats=[(STATS["repeaters"], "repeaters and linked nodes"), (STATS["repeaters_analog"], "analog FM repeaters"), (STATS["repeaters_digital"], "digital repeaters")],
         intro="Finding a repeater is half the job; getting it into a Baofeng in the dark is the other half. ImpacTAK "
               "maps them all by state and walks you through programming your radio with that repeater's own numbers.",
         gets=[
-            ("Every listed repeater", "About 14,000 U.S. repeaters and linked nodes from HearHam, colored by band and grouped when you zoom out."),
+            ("Every listed repeater", f"About {round(_RAW['repeaters'], -3):,} U.S. repeaters and linked nodes from HearHam, colored by band and grouped when you zoom out."),
             ("Programming steps", "Keypad steps for Baofeng, Quansheng, BTECH, Yaesu, Kenwood, AnyTone, TYT and GMRS radios, filled in for that repeater."),
             ("CHIRP files", "Load nearby repeaters from a computer."),
             ("Linked networks", "IRLP, AllStar, EchoLink and DMR details."),
@@ -330,11 +334,11 @@ FEATURES = [
         slug="plate-readers", group="layers", name="Plate reader map", short="Plate reader map",
         price="Plate Reader Map", shot="plates-map",
         tagline="Mapped license plate reader cameras on your map, which way they face, and alerts as you drive.",
-        stats=[(STATS["plates"], "mapped plate readers"), ("108,790", "Flock Safety cameras"), ("11", "makers identified")],
+        stats=[(STATS["plates"], "mapped plate readers"), (STATS["flock"], "Flock Safety cameras"), (STATS["plate_makers"], "makers identified")],
         intro="Automated license plate readers log every car that passes. Volunteers have mapped where they are. "
               "ImpacTAK puts that map on your phone, shows which way each camera faces, and can warn you as you approach one.",
         gets=[
-            ("Every mapped camera", "135,323 fixed plate readers from OpenStreetMap, colored by maker: Flock Safety, Motorola, Genetec, Axis, Leonardo, Rekor and more."),
+            ("Every mapped camera", f"{STATS['plates']} fixed plate readers from OpenStreetMap, colored by maker: Flock Safety, Motorola, Genetec, Axis, Leonardo, Rekor and more."),
             ("View cones", "Which way each camera faces, where it's mapped."),
             ("Drive alerts", "A notification and an optional spoken warning as you approach one, even with the screen locked."),
             ("Drive stats", "Cameras passed and alerts, kept on your phone."),
@@ -355,12 +359,12 @@ FEATURES = [
         slug="ballistics", group="tools", name="Ballistics", short="Ballistics",
         price="Ballistics Pro", shot="ballistics-map",
         tagline="A G1/G7 solver that puts the hold on the target you dropped on the map.",
-        stats=[(STATS["bullets"], "bullets from published libraries"), ("4", "makers: Sierra, Berger, Hornady, Barnes"), ("G1 + G7", "drag models")],
+        stats=[(STATS["bullets"], "bullets from published libraries"), (STATS["loads"], "factory loads with muzzle velocity"), (STATS["makers"], "makers, G1 + G7 drag models")],
         intro="A ballistic app that doesn't know where the target is makes you range, read angle and guess wind by hand. "
               "ImpacTAK takes the target from the map, the terrain angle from elevation data and the wind from your "
               "weather meter, then gives you the hold.",
         gets=[
-            ("Published bullet libraries", "474 bullets from Sierra, Berger, Hornady and Barnes, with their G1 and G7 coefficients."),
+            ("Published bullet libraries", f"{STATS['bullets']} bullets and {STATS['loads']} factory loads from {MAKERS}, with their G1 and G7 coefficients."),
             ("Targets from the map", "Range, terrain angle, elevation and wind holds for every target you place."),
             ("Live weather", "Wind, temperature, pressure and humidity from a Bluetooth weather meter such as Calypso."),
             ("Dope tables", "Full tables to your chosen range, target cards and sharing with your team."),
@@ -372,7 +376,7 @@ FEATURES = [
         ],
         free=["Full solutions out to 500 m"],
         paid=["Solutions at every range", "Full dope tables", "Course of fire with live wind and angle"],
-        sources=["Bullet data published by Sierra, Berger, Hornady and Barnes"],
+        sources=[f"Bullet and ammunition data published by {MAKERS}"],
         notes=["Confirm every solution on paper at known distances before relying on it."],
         requires=["Optional: a Bluetooth weather meter such as Calypso"],
     ),

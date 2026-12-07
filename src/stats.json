@@ -1,0 +1,104 @@
+{
+ "water": 1776125,
+ "fuel": 209285,
+ "plates": 135323,
+ "emergency": 107794,
+ "cameras": 25727,
+ "repeaters": 14112,
+ "cameras_live": 7981,
+ "cameras_still": 17211,
+ "fire_stations": 51877,
+ "hospitals": 7217,
+ "gas_stations": 104800,
+ "ev_chargers": 84795,
+ "truck_stops": 3545,
+ "airports_fuel": 3247,
+ "repeaters_analog": 10983,
+ "repeaters_digital": 3066,
+ "flock": 108790,
+ "plate_makers": 9,
+ "urgent_care": 2886,
+ "police": 18197,
+ "ambulance": 6910,
+ "pharmacies": 20707,
+ "propane": 3585,
+ "marine_fuel": 385,
+ "e85": 4932,
+ "states": 51,
+ "ballistics": {
+  "bullets": 1308,
+  "factory_loads": 1104,
+  "total": 2412,
+  "makers": 13,
+  "maker_names": [
+   "Hornady",
+   "Federal",
+   "Cutting Edge",
+   "Winchester",
+   "Remington",
+   "Nosler",
+   "Sierra",
+   "Maker",
+   "Barnes",
+   "Berger",
+   "Speer",
+   "Lapua",
+   "SIG SAUER"
+  ],
+  "per_maker": {
+   "Barnes": {
+    "bullets": 117,
+    "factory_loads": 0
+   },
+   "Berger": {
+    "bullets": 107,
+    "factory_loads": 0
+   },
+   "Cutting Edge": {
+    "bullets": 293,
+    "factory_loads": 0
+   },
+   "Federal": {
+    "bullets": 37,
+    "factory_loads": 328
+   },
+   "Hornady": {
+    "bullets": 57,
+    "factory_loads": 314
+   },
+   "Lapua": {
+    "bullets": 51,
+    "factory_loads": 0
+   },
+   "Maker": {
+    "bullets": 130,
+    "factory_loads": 0
+   },
+   "Nosler": {
+    "bullets": 208,
+    "factory_loads": 0
+   },
+   "Remington": {
+    "bullets": 14,
+    "factory_loads": 195
+   },
+   "SIG SAUER": {
+    "bullets": 0,
+    "factory_loads": 33
+   },
+   "Sierra": {
+    "bullets": 195,
+    "factory_loads": 0
+   },
+   "Speer": {
+    "bullets": 99,
+    "factory_loads": 0
+   },
+   "Winchester": {
+    "bullets": 0,
+    "factory_loads": 234
+   }
+  },
+  "source": "ImpacTAK-node-adsb"
+ }
+}

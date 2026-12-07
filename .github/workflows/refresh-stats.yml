@@ -1,0 +1,41 @@
+# Recount the map layer numbers from content.getimpactak.com/catalog.json every day, rebuild the pages, and commit
+# only when a number changed. GitHub Pages then publishes the new pages from main.
+name: Refresh site numbers
+
+on:
+  schedule:
+    - cron: "17 10 * * *"   # daily, 10:17 UTC
+  workflow_dispatch:        # "Run workflow" button for an immediate refresh
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache layer files
+        uses: actions/cache@v4
+        with:
+          path: .cache/layers
+          key: layers-${{ github.run_id }}
+          restore-keys: layers-
+      - name: Recount from the content server
+        run: python src/update_stats.py --catalog-only
+      - name: Rebuild pages
+        run: python src/build.py
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then echo "Numbers unchanged."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Refresh site numbers from the content catalog ($(date -u +%F))"
+          git push
