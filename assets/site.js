@@ -16,6 +16,36 @@ document.addEventListener("DOMContentLoaded", () => {
   }), { threshold: .4 });
   document.querySelectorAll("video[data-src]").forEach(v => { if (!v.closest(".stage")) clips.observe(v); });
 
+  // Launch list: post to the list service when one is set, otherwise open a ready-to-send email.
+  document.querySelectorAll("form.notify").forEach(form => {
+    const note = form.querySelector(".form-note"), button = form.querySelector("button");
+    form.addEventListener("submit", async ev => {
+      ev.preventDefault();
+      if (form.company.value) return;  // a bot filled the hidden field
+      const email = form.email.value.trim(), endpoint = form.dataset.endpoint;
+      form.classList.remove("error");
+      if (!endpoint) {
+        const subject = encodeURIComponent("Tell me when ImpacTAK launches");
+        const body = encodeURIComponent(`Please email ${email} when ImpacTAK is on the App Store.`);
+        location.href = `mailto:${form.dataset.mailto}?subject=${subject}&body=${body}`;
+        form.classList.add("done");
+        note.textContent = "Your mail app opened with the request. Send it and you're on the list.";
+        return;
+      }
+      button.disabled = true;
+      try {
+        const r = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" },
+                                          body: JSON.stringify({ email, source: form.dataset.source }) });
+        if (!r.ok) throw new Error(r.status);
+        form.classList.add("done");
+        note.textContent = "You're on the list. We'll email you the day ImpacTAK is out.";
+      } catch (e) {
+        form.classList.add("error");
+        note.textContent = "That didn't go through. Try again, or email " + form.dataset.mailto + ".";
+      } finally { button.disabled = false; }
+    });
+  });
+
   document.querySelectorAll(".walk").forEach(walk => {
     const steps = [...walk.querySelectorAll("li")], screens = [...walk.querySelector(".stage .phone")?.children || []];
     if (!steps.length) return;

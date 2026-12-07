@@ -8,6 +8,8 @@ support and privacy pages in src/support.md and src/privacy.md. Links are relati
 github.io address and on its own domain alike.
 """
 import html
+import itertools
+import json
 import re
 from pathlib import Path
 
@@ -40,7 +42,58 @@ def media(root, name, alt="", lazy=False):
 def price_line(f):
     if f["price"] == C.FREE:
         return "<b>Included free</b> with ImpacTAK"
-    return f"<b>{E(f['price'])}</b> · $4.99 once, or included in ImpacTAK Pro and Lifetime"
+    return f"<b>{E(f['price'])}</b> · a one-time purchase, or included in ImpacTAK Pro"
+
+
+_form_ids = itertools.count(1)
+
+
+def cta(root, source, label="Notify me at launch", small=False, note=True):
+    """The page's call to action: before launch the email form for the launch list, after it an App Store button."""
+    if C.LAUNCHED:
+        return f'<a class="button{" small" if small else ""}" href="{C.APP_STORE}">{APPLE}{"App Store" if small else "Download on the App Store"}</a>'
+    n = next(_form_ids)
+    fine = '<p class="form-note" role="status">One email when it\'s on the App Store. No spam, unsubscribe anytime.</p>' if note else '<p class="form-note" role="status"></p>'
+    return (f'<form class="notify" method="post" action="{E(C.WAITLIST_ENDPOINT or "mailto:" + C.CONTACT)}" '
+            f'data-endpoint="{E(C.WAITLIST_ENDPOINT)}" data-mailto="{E(C.CONTACT)}" data-source="{E(source)}">'
+            f'<label class="sr" for="email-{n}">Email address</label>'
+            f'<input id="email-{n}" type="email" name="email" required autocomplete="email" placeholder="you@example.com">'
+            f'<input class="sr" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">'
+            f'<button class="button" type="submit">{E(label)}</button>{fine}</form>')
+
+
+def nav_cta(root):
+    if C.LAUNCHED:
+        return f'<a class="button small" href="{C.APP_STORE}">{APPLE}App Store</a>'
+    return '<a class="button small" href="#notify">Get notified</a>'
+
+
+def notify_band(root, source):
+    if C.LAUNCHED:
+        return f"""<div class="band topo dim" id="notify">
+  <div class="wrap"><h2>Take it past <em>the last bar</em>.</h2><p>Free on the App Store for iPhone and Mac.</p>
+  {cta(root, source)}</div>
+</div>"""
+    return f"""<div class="band topo dim" id="notify">
+  <div class="wrap"><span class="eyebrow">Coming soon to the App Store</span><h2>Be first <em>past the last bar</em>.</h2>
+  <p>ImpacTAK is almost ready for iPhone and Mac. Leave your email and we'll tell you the day it's out.</p>
+  {cta(root, source)}</div>
+</div>"""
+
+
+def og_image(slug):
+    """The page's 1200×630 social card from src/make_og.py, or the app icon when there isn't one."""
+    return f"{SITE}/assets/og/{slug}.jpg" if (ROOT / "assets" / "og" / f"{slug}.jpg").exists() else f"{SITE}/assets/icon.png"
+
+
+def launch_head():
+    if not C.LAUNCHED:
+        return ""
+    app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ImpacTAK",
+           "operatingSystem": "iOS, macOS", "applicationCategory": "NavigationApplication", "url": SITE,
+           "downloadUrl": C.APP_STORE, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+    return (f'<meta name="apple-itunes-app" content="app-id={C.APP_STORE_ID}">\n'
+            f'<script type="application/ld+json">{json.dumps(app)}</script>\n')
 
 
 # The site's own address: canonical links, social previews, sitemap and the GitHub Pages CNAME.
@@ -48,7 +101,7 @@ SITE = "https://getimpactak.com"
 PAGES = []
 
 
-def page(title, description, root, body, canonical=""):
+def page(title, description, root, body, og="home", band=True):
     menu = []
     for gid, gname in C.GROUPS:
         menu.append(f'<div><div class="group">{E(gname)}</div>' + "".join(
@@ -68,7 +121,11 @@ def page(title, description, root, body, canonical=""):
 <meta property="og:description" content="{E(description)}">
 <link rel="canonical" href="__CANONICAL__">
 <meta property="og:url" content="__CANONICAL__">
-<meta property="og:image" content="{SITE}/assets/icon.png">
+<meta property="og:image" content="{og_image(og)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{launch_head()}
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="{root}assets/icon.png">
 <link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
@@ -86,12 +143,13 @@ def page(title, description, root, body, canonical=""):
       </div>
       <a href="{root}pricing/">Pricing</a>
       <a href="{root}support/">Support</a>
-      <a class="button small" href="{C.APP_STORE}">{APPLE}App Store</a>
+      {nav_cta(root)}
     </nav>
   </div>
 </header>
 <main>
 {body}
+{notify_band(root, og) if band else ""}
 </main>
 {footer(root)}
 </body>
@@ -107,11 +165,11 @@ def footer(root):
     <div>
       <a class="brand" href="{root}"><img src="{root}assets/icon.png" alt="">ImpacTAK</a>
       <p style="margin-top:16px;max-width:26em">Team maps, push-to-talk and field tools for iPhone that work with or without signal.</p>
-      <p style="margin-top:18px"><a class="button small" href="{C.APP_STORE}">{APPLE}Download on the App Store</a></p>
+      <p style="margin-top:18px">{f'<a class="button small" href="{C.APP_STORE}">{APPLE}Download on the App Store</a>' if C.LAUNCHED else f'<a class="button small" href="#notify">Get notified at launch</a>'}</p>
     </div>
-    <div><h4>Team and map</h4>{links({"team", "map"})}</div>
-    <div><h4>Awareness and tools</h4>{links({"awareness", "tools"})}</div>
-    <div><h4>Field layers</h4>{links({"layers"})}<h4 style="margin-top:26px">ImpacTAK</h4>
+    <div><h4>Team and maps</h4>{links({"team", "map"})}</div>
+    <div><h4>Around you and tools</h4>{links({"awareness", "tools"})}</div>
+    <div><h4>Places to find</h4>{links({"layers"})}<h4 style="margin-top:26px">ImpacTAK</h4>
       <a href="{root}pricing/">Pricing</a><a href="{root}support/">Support</a><a href="{root}privacy/">Privacy policy</a><a href="mailto:{C.CONTACT}">Contact</a></div>
     <p class="legal">© 2026 Vaquero Technologies. ImpacTAK team alerts and SOS go only to your team; they do not contact emergency services. Map and layer data come from public sources and can be incomplete or out of date. Meshtastic, MeshCore, Garmin, Apple Watch, DJI and other names belong to their owners; ImpacTAK isn't affiliated with them.</p>
   </div>
@@ -120,7 +178,7 @@ def footer(root):
 
 def walkthrough(root, steps):
     n = len(steps)
-    imgs = "".join(media(root, s[2]) for s in steps)
+    imgs = "".join(media(root, s[2], s[0]) for s in steps)
     items = "".join(
         f'<li><div class="count">{i + 1:02d} / {n:02d}<i></i></div><h3>{E(t)}</h3><p>{E(d)}</p>'
         f'<div class="phone sm shot">{media(root, img, t, lazy=True)}</div></li>'
@@ -139,30 +197,33 @@ def home():
            (s["emergency"], "hospitals, fire, police and EMS"), (s["cameras"], "live camera views"),
            (s["repeaters"], "repeaters, with programming steps"), (s["states"], "states with offline road packs"),
            (s["bullets"], "bullets in the ballistics library")]
-    headline = ["team", "navigation", "drones", "ballistics", "cameras", "repeaters", "mesh", "plate-readers"]
+    headline = ["team", "navigation", "mesh", "drones", "emergency", "cameras", "repeaters", "ballistics"]
     tiles = "".join(
-        f'<a class="tile" href="features/{f["slug"]}/"><img src="{shot(root, f["shot"])}" alt="" loading="lazy">'
+        f'<a class="tile" href="features/{f["slug"]}/"><div class="shot-wrap"><img src="{shot(root, f.get("tile", f["shot"]))}" alt="" '
+        f'loading="lazy" style="object-position:{f["tile_focus"]}"></div>'
         f'<div class="cap"><small>{E(dict(C.GROUPS)[f["group"]])}</small><h3>{E(f["short"])}</h3><p>{E(f["tagline"])}</p></div></a>'
         for f in (BY_SLUG[k] for k in headline))
     rest = [f for f in C.FEATURES if f["slug"] not in headline]
     cells = "".join(f'<div><h3><a href="features/{f["slug"]}/" style="color:inherit">{E(f["short"])}</a></h3><p>{E(f["tagline"])}</p></div>' for f in rest)
+    who = "".join(f'<a href="features/{slug}/"><b>{E(w)}</b><span>{E(d)}</span></a>' for w, d, slug in C.AUDIENCE)
+    how = "".join(f'<li><span class="n">{i}</span><h3>{E(h)}</h3><p>{E(d)}</p></li>' for i, (h, d) in enumerate(C.HOW, 1))
+    faq = "".join(f'<details><summary>{E(q)}</summary><p>{a.format(root=root)}</p></details>' for q, a in C.FAQ)
     day = [
         ("Plan the ground", "Save the area offline, drop points and routes, and share them with the team in one tap.", "clip:maps"),
         ("Move with no signal", "Turn-by-turn directions and rerouting from road packs on your phone.", "clip:navigation"),
         ("Stay on one channel", "Push-to-talk and encrypted chat over your relay, a mesh radio or a direct link.", "clip:team"),
         ("Watch the sky", "Aircraft and Remote ID drones around you, live on the map.", "clip:aircraft"),
-        ("Make the shot", "Targets from the map get range, angle and holds from your weather meter.", "clip:ballistics"),
     ]
+    status = '<span class="soon">Coming soon to the App Store</span>' if not C.LAUNCHED else ""
     body = f"""
 <div class="hero topo">
   <div class="wrap">
     <div>
       <span class="eyebrow">End-to-end encrypted · Works without signal</span>
       <h1>Your team, your map, your shot. <em>No signal needed.</em></h1>
-      <p class="lead">ImpacTAK is a field app for iPhone and Mac: offline maps and turn-by-turn, encrypted team chat and push-to-talk, mesh radios, ballistics, live drone video, and millions of mapped places you need when things go sideways.</p>
-      <div class="cta"><a class="button" href="{C.APP_STORE}">{APPLE}Download on the App Store</a><a class="button ghost" href="features/">See every feature</a></div>
-      <div class="platforms"><span>iPhone</span><span>Mac</span></div>
-      <p class="fine">Free to download. Maps, team chat, push-to-talk and radio connections (Meshtastic, MeshCore and the BTECH UV-PRO) are free; field layers and tools are $4.99 each or all in Pro.</p>
+      <p class="lead">ImpacTAK is a field app for iPhone and Mac: offline maps and turn-by-turn, encrypted team chat and push-to-talk, mesh radios, and millions of mapped places you need when things go sideways.</p>
+      <div class="cta">{status}{cta(root, "home-hero")}</div>
+      <p class="fine">Free to download. Maps, team chat, push-to-talk and radio connections are free. <a href="features/">See every feature →</a></p>
     </div>
     <div class="devices trio">
       <div class="dev-mac"><img src="{root}assets/hero-mac.jpg" width="1200" height="800" alt="ImpacTAK on a MacBook Pro: the Denver map with emergency and fuel layers" style="-webkit-mask-image: url({root}assets/hero-mac-mask.png); mask-image: url({root}assets/hero-mac-mask.png)"></div>
@@ -171,21 +232,36 @@ def home():
   </div>
 </div>
 
-<section class="tight">
-  <div class="wrap">{stats_html(big)}</div>
+<section class="tight who-row">
+  <div class="wrap"><span class="eyebrow">Built for</span><div class="who">{who}</div></div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="head"><span class="eyebrow">What it does</span><h2>One app instead of <em>six</em>.</h2>
-      <p>Maps, radio, team chat, navigation, ballistics and the places you'd otherwise look up one website at a time, on one screen that keeps working past the last cell tower.</p></div>
+      <p>Maps, radio, team chat, navigation and the places you'd otherwise look up one website at a time, on one screen that keeps working past the last cell tower.</p></div>
     <div class="tiles">{tiles}</div>
+    <p style="margin-top:26px"><a href="features/">See all {len(C.FEATURES)} features →</a></p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="head"><span class="eyebrow">A day in the field</span><h2>From plan to shot, <em>on one map</em>.</h2></div>
+    <div class="head"><span class="eyebrow">How it works</span><h2>Ready in <em>three steps</em>.</h2></div>
+    <ol class="how">{how}</ol>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:32px"><span class="eyebrow">On your phone, offline</span><h2>Millions of places, <em>no signal needed</em>.</h2></div>
+    {stats_html(big)}
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">A day in the field</span><h2>From plan to destination, <em>on one map</em>.</h2></div>
     {walkthrough(root, day)}
   </div>
 </section>
@@ -220,20 +296,23 @@ def home():
 <section>
   <div class="wrap">
     <div class="head"><span class="eyebrow">Pricing</span><h2>Free to start. <em>Pay for what you use.</em></h2>
-      <p>Each field layer and tool is a one-time $4.99, or ImpacTAK Pro unlocks all of them, including ones added later. Family Sharing works for every purchase.</p></div>
+      <p>Each field layer and tool is a one-time purchase, or ImpacTAK Pro unlocks all of them, including ones added later. Family Sharing works for every purchase.</p></div>
     {plans_html()}
     <p style="margin-top:22px"><a href="pricing/">Compare what's free and what each purchase adds →</a></p>
   </div>
 </section>
 
-<div class="band topo dim">
-  <div class="wrap"><h2>Take it past <em>the last bar</em>.</h2><p>Free on the App Store for iPhone.</p>
-  <a class="button" href="{C.APP_STORE}">{APPLE}Download on the App Store</a></div>
-</div>
+<section>
+  <div class="wrap faq-wrap">
+    <div class="head"><span class="eyebrow">Questions</span><h2>Good to <em>know</em>.</h2>
+      <p>Something else? <a href="mailto:{C.CONTACT}">{C.CONTACT}</a></p></div>
+    <div class="faq">{faq}</div>
+  </div>
+</section>
 """
     return page("ImpacTAK · Team maps, push-to-talk and field tools that work without signal",
                 "Offline maps and navigation, encrypted team chat and push-to-talk, mesh radios, ballistics, drones and millions of mapped field places for iPhone.",
-                root, body)
+                root, body, og="home")
 
 
 def plans_html():
@@ -250,7 +329,7 @@ def feature_page(i, f):
         paid = "".join(f"<li>{E(x)}</li>" for x in f["paid"])
         compare = f"""<div class="compare">
       <div><h3>Free <small>with ImpacTAK</small></h3><ul>{free}</ul></div>
-      <div class="paid"><h3>{E(f['price'])} <small>$4.99 once · or in Pro</small></h3><ul>{paid}</ul></div>
+      <div class="paid"><h3>{E(f['price'])} <small>one-time purchase · or in Pro</small></h3><ul>{paid}</ul></div>
     </div>"""
     else:
         compare = f'<div class="compare"><div class="paid" style="grid-column:1/-1"><h3>Included free <small>no purchase needed</small></h3><ul>{free}</ul></div></div>'
@@ -273,9 +352,9 @@ def feature_page(i, f):
       <h1 style="font-size:clamp(40px,5.4vw,72px)">{E(f['name'])}</h1>
       <p class="lead">{E(f['tagline'])}</p>
       <div class="price-pill">{price_line(f)}</div>
-      <div class="cta" style="display:flex;gap:12px;margin-top:26px"><a class="button" href="{C.APP_STORE}">{APPLE}Get ImpacTAK</a></div>
+      <div class="cta">{cta(root, f["slug"])}</div>
     </div>
-    <div style="display:flex;justify-content:center"><div class="phone" style="width:300px;transform:rotate(2deg)"><img src="{shot(root, f['shot'])}" alt="{E(f['name'])} in ImpacTAK"></div></div>
+    <div style="display:flex;justify-content:center"><div class="phone" style="width:300px;transform:rotate(2deg)"><img src="{shot(root, f['shot'])}" alt="{E(f['alt'])}"></div></div>
   </div>
 </div>
 
@@ -317,7 +396,7 @@ def feature_page(i, f):
   </div>
 </section>
 """
-    return page(f"{f['name']} · ImpacTAK", f["tagline"], root, body)
+    return page(f"{f['name']} · ImpacTAK", f["tagline"], root, body, og=f["slug"])
 
 
 def features_index():
@@ -325,7 +404,7 @@ def features_index():
     groups = ""
     for gid, gname in C.GROUPS:
         cards = "".join(
-            f'<a class="card" href="{f["slug"]}/"><img src="{shot(root, f["shot"])}" alt="" loading="lazy"><div><h3>{E(f["short"])}</h3>'
+            f'<a class="card" href="{f["slug"]}/"><img src="{shot(root, f["shot"])}" alt="{E(f["alt"])}" loading="lazy"><div><h3>{E(f["short"])}</h3>'
             f'<p>{E(f["tagline"])}</p><div class="stat">{E(f["stats"][0][0])} {E(f["stats"][0][1])}</div></div></a>'
             for f in C.FEATURES if f["group"] == gid)
         groups += f'<div class="index-group"><span class="eyebrow">{E(gname)}</span><div class="list">{cards}</div></div>'
@@ -339,14 +418,14 @@ def features_index():
 </div>
 <section style="border-top:0;padding-top:40px"><div class="wrap">{groups}</div></section>
 """
-    return page("Features · ImpacTAK", "Every ImpacTAK feature, with what it gives you and what it costs.", root, body)
+    return page("Features · ImpacTAK", "Every ImpacTAK feature, with what it gives you and what it costs.", root, body, og="features")
 
 
 def pricing():
     root = "../"
     rows = "".join(
-        f'<tr><td><a href="{root}features/{f["slug"]}/">{E(f["short"])}</a></td><td>{E(f["price"] if f["price"] != C.FREE else "Free")}</td>'
-        f'<td>{"; ".join(E(x) for x in f["free"])}</td><td>{"; ".join(E(x) for x in f["paid"]) or "Nothing to buy"}</td></tr>'
+        f'<tr><td><a href="{root}features/{f["slug"]}/">{E(f["short"])}</a></td><td data-label="Purchase">{E(f["price"] if f["price"] != C.FREE else "Free")}</td>'
+        f'<td data-label="Free">{"; ".join(E(x) for x in f["free"])}</td><td data-label="Unlocked">{"; ".join(E(x) for x in f["paid"]) or "Nothing to buy"}</td></tr>'
         for f in C.FEATURES)
     body = f"""
 <div class="hero topo" style="padding-bottom:48px">
@@ -360,20 +439,21 @@ def pricing():
   <p style="margin-top:14px">Connecting your radios is always free: <a href="{root}features/mesh/">Meshtastic, MeshCore and the BTECH UV-PRO</a>, with no purchase or subscription.</p></div></section>
 <section><div class="wrap">
   <div class="head"><span class="eyebrow">Feature by feature</span><h2>What's free, and what <em>each purchase adds</em>.</h2></div>
-  <div style="overflow-x:auto"><table class="matrix"><thead><tr><th>Feature</th><th>Purchase</th><th>Free</th><th>Unlocked</th></tr></thead><tbody>{rows}</tbody></table></div>
+  <div class="matrix-wrap"><table class="matrix"><thead><tr><th>Feature</th><th>Purchase</th><th>Free</th><th>Unlocked</th></tr></thead><tbody>{rows}</tbody></table></div>
 </div></section>
 """
-    return page("Pricing · ImpacTAK", "ImpacTAK is free. Each field feature is $4.99 once, or every feature with ImpacTAK Pro.", root, body)
+    return page("Pricing · ImpacTAK", "ImpacTAK is free. Each field feature is $4.99 once, or every feature with ImpacTAK Pro.", root, body, og="pricing")
 
 
 def markdown(text, root):
     """Just enough Markdown for the support and privacy pages."""
     text = re.sub(r"^---.*?---\s*", "", text, flags=re.S).replace("{{ site.baseurl }}/", root)
-    out, para, items = [], [], []
+    out, para, items, toc = [], [], [], []
 
     def inline(s):
         s = E(s, quote=False)
         s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+        s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img class="shot" src="\2" alt="\1" loading="lazy">', s)
         s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
         return s
 
@@ -384,7 +464,11 @@ def markdown(text, root):
     for line in text.splitlines():
         m = re.match(r"^(#{1,3})\s+(.*)", line)
         if m:
-            flush(); n = len(m.group(1)); out.append(f"<h{n}>{inline(m.group(2))}</h{n}>")
+            flush(); n = len(m.group(1)); hid = re.sub(r"[^a-z0-9]+", "-", m.group(2).lower()).strip("-")
+            if n > 1: toc.append((n, hid, m.group(2)))
+            out.append(f'<h{n} id="{hid}">{inline(m.group(2))}</h{n}>')
+        elif line.strip() == "[toc]":
+            flush(); out.append("\0TOC\0")
         elif re.match(r"^\s*[-*]\s+", line):
             if para: flush()
             items.append(re.sub(r"^\s*[-*]\s+", "", line))
@@ -394,14 +478,16 @@ def markdown(text, root):
             if items: flush()
             para.append(line.strip())
     flush()
-    return "\n".join(out)
+    jump = ('<nav class="toc" aria-label="On this page"><h4>On this page</h4><ul>' + "".join(
+        f'<li class="l{n}"><a href="#{hid}">{inline(text)}</a></li>' for n, hid, text in toc) + "</ul></nav>")
+    return "\n".join(out).replace("\0TOC\0", jump)
 
 
 def prose(slug, title, description):
     root = "../"
     md = (ROOT / "src" / f"{slug}.md").read_text()
     body = f'<section style="border-top:0;padding-top:72px"><div class="wrap prose">{markdown(md, root)}</div></section>'
-    return page(title, description, root, body)
+    return page(title, description, root, body, og=slug)
 
 
 def write(rel, text):
