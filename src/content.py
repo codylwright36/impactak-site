@@ -419,7 +419,7 @@ FEATURES = [
         ],
         steps=[
             ('See them', 'Mapped plate readers, grouped by area, with view cones.', 'plates-map'),
-            ('Open one', 'Maker, which way it faces, what it watches, and when it was mapped.', 'clip:plates'),
+            ('Open one', 'Who runs it, which way it faces, what it watches, and when it was mapped.', 'clip:plates'),
             ('Set alerts', 'Choose how far ahead to warn you and whether to speak it.', 'plate-alerts'),
         ],
         free=["The nearest mapped plate reader"],
