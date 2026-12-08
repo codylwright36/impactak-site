@@ -395,7 +395,7 @@ FEATURES = [
             ("Line of sight", "Coverage from terrain, with FCC tower heights."),
         ],
         steps=[
-            ('Find one', 'Repeaters grouped on the map, colored by band.', 'repeaters-map'),
+            ('Find one', 'Every repeater on the map, colored by band.', 'repeaters-map'),
             ('Program it', 'Open a repeater, pick your radio, follow the keypad steps.', 'clip:repeaters'),
         ],
         free=["OpenStreetMap repeaters", "Imported lists", "Line of sight and coverage", "FCC towers and your notes"],
@@ -406,7 +406,7 @@ FEATURES = [
     ),
     dict(
         slug="plate-readers", group="layers", name="Plate reader map", short="Plate reader map",
-        price="Plate Reader Map", shot="plates-map", tile_focus="center 30%", alt="Mapped license plate readers around Houston, grouped by area",
+        price="Plate Reader Map", shot="plates-map", tile_focus="center 30%", alt="Mapped license plate readers around Houston",
         tagline="Mapped license plate reader cameras on your map, which way they face, and alerts as you drive.",
         stats=[(STATS["plates"], "mapped plate readers"), (STATS["flock"], "Flock Safety cameras"), (STATS["plate_makers"], "makers identified")],
         intro="Automated license plate readers log every car that passes. Volunteers have mapped where they are. "
@@ -418,8 +418,8 @@ FEATURES = [
             ("Drive stats", "Cameras passed and alerts, kept on your phone."),
         ],
         steps=[
-            ('See them', 'Mapped plate readers, grouped by area, with view cones.', 'plates-map'),
-            ('Open one', 'Who runs it, which way it faces, what it watches, and when it was mapped.', 'clip:plates'),
+            ('See them', 'Every mapped plate reader, with its view cone.', 'plates-map'),
+            ('Open one', 'Who makes it, which way it faces, what it watches, and when it was mapped.', 'clip:plates'),
             ('Set alerts', 'Choose how far ahead to warn you and whether to speak it.', 'plate-alerts'),
         ],
         free=["The nearest mapped plate reader"],
