@@ -23,7 +23,7 @@ SOCIAL = [
     dict(name="Facebook", url="https://www.facebook.com/getimpactak", live=True),
     dict(name="X", url="https://x.com/getimpactak", live=True),
     dict(name="Threads", url="https://www.threads.net/@getimpactak", live=True),
-    dict(name="Bluesky", url="https://bsky.app/profile/getimpactak.bsky.social", live=True),
+    dict(name="Bluesky", url="https://bsky.app/profile/getimpactak.com", live=True),
     dict(name="LinkedIn", url="https://www.linkedin.com/company/getimpactak", live=False),
     dict(name="Reddit", url="https://www.reddit.com/user/getimpactak", live=True),
     dict(name="Discord", url="", live=False),   # paste the permanent invite link
