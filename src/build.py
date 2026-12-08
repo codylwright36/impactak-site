@@ -97,6 +97,10 @@ SOCIAL_ICONS = {
     "Instagram": INSTAGRAM_ICON.replace('width="18" height="18"', 'width="20" height="20"'),
     "YouTube": _SVG + '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
     "Facebook": _SVG + '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg>',
+    "X": _SVG + '<path d="M4 4l16 16M20 4L4 20" stroke-linecap="round"/></svg>',
+    "Threads": _SVG + '<circle cx="12" cy="12" r="3.5"/><path d="M15.5 9v4.5a2.5 2.5 0 0 0 5 0V12a8.5 8.5 0 1 0-3.4 6.8" stroke-linecap="round"/></svg>',
+    "Bluesky": _SVG + '<path d="M12 11C10.5 8 7 5 4.5 4.5 3 4.2 3 5.5 3.3 7.5c.4 2.5 1.5 4 4.2 4.2-2.8.6-3.3 2.4-1.5 4.1C8.6 18.2 10.5 15.5 12 13c1.5 2.5 3.4 5.2 6 2.8 1.8-1.7 1.3-3.5-1.5-4.1 2.7-.2 3.8-1.7 4.2-4.2.3-2-.3-3.3-1.2-3C17 5 13.5 8 12 11z"/></svg>',
+    "Reddit": _SVG + '<ellipse cx="12" cy="14" rx="8" ry="5.5"/><circle cx="9" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="13.5" r="1" fill="currentColor" stroke="none"/><path d="M9.5 16.5c1.5 1 3.5 1 5 0M12 8.5l1-4.5 3.5 1" stroke-linecap="round"/><circle cx="18" cy="5" r="1.3"/></svg>',
 }
 
 
