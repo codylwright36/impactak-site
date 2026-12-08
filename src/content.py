@@ -53,11 +53,11 @@ def _list(names):
 MAKERS = _list(LIB["maker_names"])
 
 GROUPS = [
-    ("team", "Talk to your team"),
-    ("map", "Maps and directions"),
-    ("awareness", "What's around you"),
-    ("layers", "Places to find"),
-    ("tools", "Specialist tools"),
+    ("team", "Talk to Your Team"),
+    ("map", "Maps and Directions"),
+    ("awareness", "What's Around You"),
+    ("layers", "Places to Find"),
+    ("tools", "Specialist Tools"),
 ]
 
 # Who it's for, on the home page: (who, what they use it for, feature slug)
@@ -114,7 +114,7 @@ FREE = "Included free"
 #   notes      field notes: the honest limits
 FEATURES = [
     dict(
-        slug="team", group="team", name="Encrypted team chat and push-to-talk", short="Team chat and PTT",
+        slug="team", group="team", name="Encrypted Team Chat and Push-to-Talk", short="Team Chat and PTT",
         price=FREE, shot="team-chat", tile_focus="center 86%", alt="Encrypted team chat under the map, with the team on it",
         tagline="Your team on one channel, end-to-end encrypted, over whatever link you have.",
         stats=[("E2EE", "messages, voice and positions"), ("4", "ways to key up: screen, Lock Screen, Action Button, PTT button"), ("0", "accounts to make")],
@@ -140,7 +140,7 @@ FEATURES = [
         requires=["iPhone with iOS 18 or later", "Apple Watch optional for SOS"],
     ),
     dict(
-        slug="mesh", group="team", name="Mesh radios", short="Mesh radios",
+        slug="mesh", group="team", name="Mesh Radios", short="Mesh Radios",
         price=FREE, shot="mesh", tile_focus="center 30%", alt="Mesh radio traffic drawn between nodes across Colorado",
         tagline="Meshtastic, MeshCore, APRS radios and Reticulum on your map, free, with no cell service at all.",
         stats=[("Free", "Meshtastic, MeshCore, APRS and Reticulum connections"), ("4", "protocols: TAK, APRS, LXMF, mesh"), ("Live", "packet traffic on the map")],
@@ -165,7 +165,7 @@ FEATURES = [
         requires=["A Meshtastic or MeshCore radio, a Bluetooth KISS radio (BTECH UV-PRO or UV-50PRO, Vero VR-N76 or VR-N7500, Radioddity GA-5WB), a Mobilinkd or other KISS TNC, or a Reticulum gateway"],
     ),
     dict(
-        slug="maps", group="map", name="Offline maps", short="Offline maps",
+        slug="maps", group="map", name="Offline Maps", short="Offline Maps",
         price=FREE, shot="map-tools", tile_focus="center 30%", alt="Map tools sheet over a satellite map",
         tagline="Satellite, topo and street maps that keep working when the bars run out.",
         stats=[("250 km", "free offline area size"), ("MGRS", "grid, coordinates and bearings"), ("Night + glove", "modes for the field")],
@@ -194,7 +194,7 @@ FEATURES = [
         requires=["iPhone with iOS 18 or later"],
     ),
     dict(
-        slug="navigation", group="map", name="Offline navigation", short="Offline navigation",
+        slug="navigation", group="map", name="Offline Navigation", short="Offline Navigation",
         price="Offline Navigation", shot="nav-guidance", tile_focus="center 0%", alt="Turn-by-turn guidance: turn left onto Speer Boulevard in 272 feet",
         tagline="Turn-by-turn directions with no signal, from road maps stored on your phone.",
         stats=[(STATS["states"], "state road packs"), ("0 bars", "needed to route and reroute"), ("Drive + walk", "routing modes")],
@@ -241,7 +241,7 @@ FEATURES = [
         requires=["A connection to load radar and forecasts"],
     ),
     dict(
-        slug="aircraft", group="awareness", name="Live aircraft", short="Live aircraft",
+        slug="aircraft", group="awareness", name="Live Aircraft", short="Live Aircraft",
         price="Live Aircraft", shot="aircraft-map", tile_focus="center 35%", alt="Aircraft with callsigns on a satellite map of Denver",
         tagline="Every aircraft broadcasting ADS-B, live on your map.",
         stats=[("Live", "ADS-B positions"), ("2", "sources: your receiver or the regional feed"), ("CoT", "tracks shared to TAK")],
@@ -263,7 +263,7 @@ FEATURES = [
         requires=["A connection for the regional feed, or an ImpacTAK node with an ADS-B receiver"],
     ),
     dict(
-        slug="drones", group="awareness", name="Drones and live video", short="Drones and live video",
+        slug="drones", group="awareness", name="Drones and Live Video", short="Drones and Live Video",
         price=FREE, shot="drones", tile_focus="center 74%", alt="A Remote ID drone and its pilot on a satellite map",
         tagline="See the drones around you, and put your own drone's video in front of the team.",
         stats=[("Remote ID", "drones and their pilots"), ("Any", "drone brand for live video"), ("0", "servers to set up")],
@@ -285,7 +285,7 @@ FEATURES = [
         requires=["Live video needs an ImpacTAK node on the team network"],
     ),
     dict(
-        slug="cameras", group="awareness", name="Live cameras", short="Live cameras",
+        slug="cameras", group="awareness", name="Live Cameras", short="Live Cameras",
         price="Live Cameras", shot="cameras-map", tile_focus="center 40%", tile="camera-cones", alt="Live cameras on the map, each with a cone for the way it looks",
         tagline="Road, park and scenic cameras on your map, pointed the right way.",
         stats=[(STATS["cameras"], "camera views"), (STATS["cameras_live"], "live video streams"), (STATS["cameras_still"], "still cameras that refresh")],
@@ -308,7 +308,7 @@ FEATURES = [
         requires=["A connection to play cameras"],
     ),
     dict(
-        slug="emergency", group="layers", name="Emergency services", short="Emergency services",
+        slug="emergency", group="layers", name="Emergency Services", short="Emergency Services",
         price="Emergency Services", shot="emergency-map", tile_focus="center 44%", alt="Fire, police, hospitals and urgent care around you on the map",
         tagline="Every hospital, ER, fire, police and EMS station on your map, offline.",
         stats=[(STATS["emergency"], "places"), (STATS["fire_stations"], "fire stations"), (STATS["hospitals"], "hospitals")],
@@ -332,7 +332,7 @@ FEATURES = [
         requires=["About 0.4 MB per state"],
     ),
     dict(
-        slug="water", group="layers", name="Water sources", short="Water sources",
+        slug="water", group="layers", name="Water Sources", short="Water Sources",
         price="Water Sources", shot="water-map", tile_focus="center 35%", alt="Springs, lakes and stream gauges on a satellite map",
         tagline="Springs, lakes, wells, live stream gauges and dams on your map, offline.",
         stats=[(STATS["water"], "water sources"), ("Live", "USGS stream flow"), ("50 + DC", "states")],
@@ -357,7 +357,7 @@ FEATURES = [
         requires=["About 7 MB per state on average"],
     ),
     dict(
-        slug="fuel", group="layers", name="Fuel finder", short="Fuel finder",
+        slug="fuel", group="layers", name="Fuel Finder", short="Fuel Finder",
         price="Fuel Finder", shot="fuel-map", tile_focus="center 35%", alt="Gas stations and truck stops on the map",
         tagline="Gas, diesel, truck stops, propane, marine and aviation fuel on your map, offline.",
         stats=[(STATS["fuel"], "fuel stops"), (STATS["gas_stations"], "gas stations"), (STATS["ev_chargers"], "EV chargers")],
@@ -381,7 +381,7 @@ FEATURES = [
         requires=["About 0.9 MB per state on average"],
     ),
     dict(
-        slug="repeaters", group="layers", name="Repeater directory", short="Repeater directory",
+        slug="repeaters", group="layers", name="Repeater Directory", short="Repeater Directory",
         price="Repeater Directory", shot="repeaters-map", tile_focus="center 35%", alt="Repeaters around Denver, colored by band",
         tagline="Every listed repeater in your state, offline, with steps to program your radio.",
         stats=[(STATS["repeaters"], "repeaters and linked nodes"), (STATS["repeaters_analog"], "analog FM repeaters"), (STATS["repeaters_digital"], "digital repeaters")],
@@ -405,7 +405,7 @@ FEATURES = [
         requires=["About 0.1 MB per state"],
     ),
     dict(
-        slug="plate-readers", group="layers", name="Plate reader map", short="Plate reader map",
+        slug="plate-readers", group="layers", name="Plate Reader Map", short="Plate Reader Map",
         price="Plate Reader Map", shot="plates-map", tile_focus="center 30%", alt="Mapped license plate readers around Houston",
         tagline="Mapped license plate reader cameras on your map, which way they face, and alerts as you drive.",
         stats=[(STATS["plates"], "mapped plate readers"), (STATS["flock"], "Flock Safety cameras"), (STATS["plate_makers"], "makers identified")],
@@ -455,7 +455,7 @@ FEATURES = [
         requires=["Optional: a Bluetooth weather meter such as Calypso"],
     ),
     dict(
-        slug="team-vitals", group="tools", name="Team vitals", short="Team vitals",
+        slug="team-vitals", group="tools", name="Team Vitals", short="Team Vitals",
         price="Team Vitals", shot="vitals", tile_focus="center 20%", alt="Team vitals: live heart rate, SpO2, HRV and resting heart rate for two teammates",
         tagline="See your whole team's heart rate and readings, and know when someone needs you.",
         stats=[("Live", "heart rate on the roster"), ("3", "sources: Apple Watch, Garmin, Bluetooth straps"), ("Timed", "sharing that ends on its own")],
@@ -478,7 +478,7 @@ FEATURES = [
         requires=["Apple Watch, a Garmin watch or a Bluetooth heart rate strap"],
     ),
     dict(
-        slug="direction-finding", group="tools", name="Direction finding", short="Direction finding",
+        slug="direction-finding", group="tools", name="Direction Finding", short="Direction Finding",
         price="Direction Finding", shot="df-map", tile_focus="center 35%", alt="Bearing lines and an estimated transmitter on the map",
         tagline="Find a transmitter with your SDR node and the phone's compass.",
         stats=[("Bearings", "crossed into a fix"), ("SDR", "RTL-SDR or HackRF on a node"), ("Practice", "mode with a simulated signal")],

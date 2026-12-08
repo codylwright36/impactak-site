@@ -177,7 +177,7 @@ def page(title, description, root, body, og="home", band=True):
     <button class="menu-toggle" aria-expanded="false" aria-label="Menu">Menu</button>
     <nav class="nav">
       <div class="menu"><button aria-haspopup="true">Features</button>
-        <div class="mega">{mega}<div class="all"><a href="{root}features/">All features →</a></div></div>
+        <div class="mega">{mega}<div class="all"><a href="{root}features/">All Features →</a></div></div>
       </div>
       <a href="{root}pricing/">Pricing</a>
       <a href="{root}support/">Support</a>
@@ -206,10 +206,10 @@ def footer(root):
       <p style="margin-top:18px">{f'<a class="button small" href="{C.APP_STORE}">{APPLE}Download on the App Store</a>' if C.LAUNCHED else f'<a class="button small" href="#notify">Get notified at launch</a>'}</p>
       <p style="margin-top:14px">{social_links()}</p>
     </div>
-    <div><h4>Team and maps</h4>{links({"team", "map"})}</div>
-    <div><h4>Around you and tools</h4>{links({"awareness", "tools"})}</div>
-    <div><h4>Places to find</h4>{links({"layers"})}<h4 style="margin-top:26px">ImpacTAK</h4>
-      <a href="{root}pricing/">Pricing</a><a href="{root}support/">Support</a><a href="{root}privacy/">Privacy policy</a><a href="mailto:{C.CONTACT}">Contact</a></div>
+    <div><h4>Team and Maps</h4>{links({"team", "map"})}</div>
+    <div><h4>Around You and Tools</h4>{links({"awareness", "tools"})}</div>
+    <div><h4>Places to Find</h4>{links({"layers"})}<h4 style="margin-top:26px">ImpacTAK</h4>
+      <a href="{root}pricing/">Pricing</a><a href="{root}support/">Support</a><a href="{root}privacy/">Privacy Policy</a><a href="mailto:{C.CONTACT}">Contact</a></div>
     <p class="legal">© 2026 Vaquero Technologies. ImpacTAK team alerts and SOS go only to your team; they do not contact emergency services. Map and layer data come from public sources and can be incomplete or out of date. Meshtastic, MeshCore, Garmin, Apple Watch, DJI and other names belong to their owners; ImpacTAK isn't affiliated with them.</p>
   </div>
 </footer>"""
