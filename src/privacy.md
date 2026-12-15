@@ -6,7 +6,7 @@ permalink: /privacy/
 
 # ImpacTAK Privacy Policy
 
-_Last updated: December 4, 2026_
+_Last updated: December 15, 2026_
 
 ImpacTAK is made by Vaquero Technologies ("we"). This policy explains what the app does with your information.
 
@@ -34,7 +34,7 @@ ImpacTAK is made by Vaquero Technologies ("we"). This policy explains what the a
 **Messages, photos and files you send.** Sent to the recipients you choose. When you use an encrypted team, the content is encrypted on your device and can be read only by your team members (and any gateways your team owner approves, which the app shows you).
 
 ## Services the app contacts
-To download maps, terrain, repeater and tower data, weather and firmware, the app connects to public data services (for example Apple Maps, USGS, OpenStreetMap, the FCC, Open-Meteo, Amazon-hosted terrain tiles and GitHub). Each service receives the information needed to answer a request, such as a map area, along with network information such as your IP address. Each service’s privacy policy applies. Regional mesh feeds you choose to view are read-only.
+To download maps, terrain, repeater and tower data, weather and firmware, the app connects to public data services (for example Apple Maps, USGS, LANDFIRE tree-canopy data, OpenStreetMap, the FCC, Open-Meteo, Amazon-hosted terrain tiles and GitHub). Each service receives the information needed to answer a request, such as a map area, along with network information such as your IP address. Each service’s privacy policy applies. Regional mesh feeds you choose to view are read-only.
 
 **Google Maps.** Google Maps is one of the map options in ImpacTAK on iOS. Google’s disclosure for the SDK describes the following collection:
 
