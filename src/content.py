@@ -8,7 +8,7 @@ import json as _json, os as _os
 
 # Launch switch. While False, every call to action on the site is the launch email list; on App Store day set it to
 # True and rebuild: the buttons become App Store links and the Smart App Banner and app listing data turn on.
-LAUNCHED = False
+LAUNCHED = True
 APP_STORE_ID = "6840101503"
 APP_STORE = f"https://apps.apple.com/app/id{APP_STORE_ID}"
 CONTACT = "support@getimpactak.com"
