@@ -78,7 +78,7 @@ HOW = [
 
 # Home page questions: (question, answer). Answers may hold simple HTML links written with {root}.
 FAQ = [
-    ("When can I get ImpacTAK?", "Soon, on the App Store for iPhone and Mac. Join the launch list and we'll email you the day it's out."),
+    ("Where can I get ImpacTAK?", "It's out now on the App Store for iPhone, iPad and Mac. It's free to download, with optional in-app purchases."),
     ("Does it really work without cell service?", "Yes. Maps, directions and the place layers are downloaded ahead of time, and your team stays connected over a mesh radio, your own relay or a direct link between phones."),
     ("Do I need a radio or other gear?", "No. Everything works on an iPhone by itself with a connection. A Meshtastic or MeshCore radio, an APRS radio such as the BTECH UV-PRO, UV-50PRO or Vero VR-N76, or a Reticulum gateway adds off-grid messaging, free."),
     ("Which radios work with ImpacTAK?",
