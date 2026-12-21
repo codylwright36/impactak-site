@@ -6,7 +6,7 @@ permalink: /privacy/
 
 # ImpacTAK Privacy Policy
 
-_Last updated: December 15, 2026_
+_Last updated: December 21, 2026_
 
 ImpacTAK is made by Vaquero Technologies ("we"). This policy explains what the app does with your information.
 
@@ -69,6 +69,14 @@ Users host and operate their own team relays. A relay can store messages and del
 ## Data retention and deletion
 
 You can delete locally stored data by removing the app. Track history is deleted automatically after the period you choose in Settings. Copies already sent to teammates, stored on a relay, or logged by an online service have separate retention periods. Contact your team’s relay operator about records and backups on its server.
+
+## This website
+
+getimpactak.com counts visits and App Store button clicks with GoatCounter, a privacy-friendly analytics service. It sets no cookies and stores nothing in your browser. It records the page, the referring site, and your browser type, screen size and country, but not your IP address or anything that identifies you. [GoatCounter's privacy policy](https://www.goatcounter.com/help/privacy)
+
+Google Search Console tells us how often the site appears and is clicked in Google search results. It does not add anything to the site or track visitors.
+
+App Store links on the site carry a campaign tag so Apple can tell us how many downloads came from the site. Apple reports these only as totals.
 
 ## Children
 ImpacTAK is not directed to children under 13.

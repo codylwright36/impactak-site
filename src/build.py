@@ -139,6 +139,13 @@ SITE = "https://getimpactak.com"
 PAGES = []
 
 
+def goatcounter_head():
+    """Cookieless visit and click counts; nothing is stored in the browser and no personal data is collected."""
+    if not C.GOATCOUNTER: return ""
+    return (f'<script data-goatcounter="https://{C.GOATCOUNTER}.goatcounter.com/count" async '
+            f'src="//gc.zgo.at/count.js"></script>\n')
+
+
 def page(title, description, root, body, og="home", band=True):
     menu = []
     for gid, gname in C.GROUPS:
@@ -169,7 +176,7 @@ def page(title, description, root, body, og="home", band=True):
 <link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{root}assets/site.css">
 <script src="{root}assets/site.js" defer></script>
-</head>
+{goatcounter_head()}</head>
 <body>
 <header class="top">
   <div class="wrap">

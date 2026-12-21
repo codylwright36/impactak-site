@@ -78,3 +78,11 @@ document.addEventListener("DOMContentLoaded", () => {
     addEventListener("scroll", update, { passive: true }); addEventListener("resize", update); update();
   });
 });
+
+// Count App Store button clicks per page in GoatCounter (cookieless). Event path: app-store/<page>, title: where on the page.
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest('a[href*="apps.apple.com"]');
+  if (!a || !window.goatcounter || !window.goatcounter.count) return;
+  const spot = a.closest("header") ? "menu" : a.closest("footer") ? "footer" : a.closest("#notify, .band") ? "bottom band" : "page";
+  window.goatcounter.count({ path: "app-store" + location.pathname, title: "App Store click · " + spot, event: true });
+});

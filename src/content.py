@@ -10,7 +10,15 @@ import json as _json, os as _os
 # True and rebuild: the buttons become App Store links and the Smart App Banner and app listing data turn on.
 LAUNCHED = True
 APP_STORE_ID = "6840101503"
-APP_STORE = f"https://apps.apple.com/app/id{APP_STORE_ID}"
+# App Store campaign link: paste the provider token from App Store Connect (Apps → Analytics → Acquisition → Campaigns →
+# Generate a campaign link, the number after pt=). Set, every App Store button carries ct=website so App Analytics
+# shows the downloads that came from this site.
+APP_STORE_PT = ""
+APP_STORE_CAMPAIGN = "website"
+APP_STORE = f"https://apps.apple.com/app/id{APP_STORE_ID}" + (
+    f"?pt={APP_STORE_PT}&ct={APP_STORE_CAMPAIGN}&mt=8" if APP_STORE_PT else "")
+# GoatCounter (cookieless page and click counts): the account code, the part before .goatcounter.com. Empty turns it off.
+GOATCOUNTER = "impactak"
 CONTACT = "support@getimpactak.com"
 INSTAGRAM = "https://www.instagram.com/getimpactak/"
 INSTAGRAM_HANDLE = "@getimpactak"
