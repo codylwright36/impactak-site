@@ -13,10 +13,10 @@ APP_STORE_ID = "6840101503"
 # App Store campaign link: paste the provider token from App Store Connect (Apps → Analytics → Acquisition → Campaigns →
 # Generate a campaign link, the number after pt=). Set, every App Store button carries ct=website so App Analytics
 # shows the downloads that came from this site.
-APP_STORE_PT = ""
-APP_STORE_CAMPAIGN = "website"
-APP_STORE = f"https://apps.apple.com/app/id{APP_STORE_ID}" + (
-    f"?pt={APP_STORE_PT}&ct={APP_STORE_CAMPAIGN}&mt=8" if APP_STORE_PT else "")
+APP_STORE_PT = "129644079"
+APP_STORE_CAMPAIGN = "Website"
+APP_STORE_PLAIN = f"https://apps.apple.com/app/id{APP_STORE_ID}"
+APP_STORE = APP_STORE_PLAIN + (f"?pt={APP_STORE_PT}&amp;ct={APP_STORE_CAMPAIGN}&amp;mt=8" if APP_STORE_PT else "")  # HTML-escaped
 # GoatCounter (cookieless page and click counts): the account code, the part before .goatcounter.com. Empty turns it off.
 GOATCOUNTER = "impactak"
 CONTACT = "support@getimpactak.com"

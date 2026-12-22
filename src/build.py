@@ -129,8 +129,9 @@ def launch_head():
         return ""
     app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ImpacTAK",
            "operatingSystem": "iOS, macOS", "applicationCategory": "NavigationApplication", "url": SITE,
-           "downloadUrl": C.APP_STORE, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
-    return (f'<meta name="apple-itunes-app" content="app-id={C.APP_STORE_ID}">\n'
+           "downloadUrl": C.APP_STORE_PLAIN, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+    tag = f", affiliate-data=pt={C.APP_STORE_PT}&amp;ct={C.APP_STORE_CAMPAIGN}" if C.APP_STORE_PT else ""
+    return (f'<meta name="apple-itunes-app" content="app-id={C.APP_STORE_ID}{tag}">\n'
             f'<script type="application/ld+json">{json.dumps(app)}</script>\n')
 
 
