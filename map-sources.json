@@ -1,0 +1,5 @@
+[
+  {"id": "world", "name": "World Topo", "note": "Contours and trails everywhere. Can be saved for offline.", "url": "https://tiles.openfreemap.org/planet", "credit": "OpenFreeMap © OpenMapTiles Data from OpenStreetMap", "creditURL": "https://www.openstreetmap.org/copyright", "maxZoom": 18, "on": true},
+  {"id": "osm", "name": "OpenStreetMap", "note": "The standard street map. Online only.", "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png", "credit": "© OpenStreetMap contributors", "creditURL": "https://www.openstreetmap.org/copyright", "maxZoom": 19, "on": true},
+  {"id": "opentopo", "name": "OpenTopoMap", "note": "Classic topo style. Online only.", "url": "https://tile.opentopomap.org/{z}/{x}/{y}.png", "credit": "© OpenStreetMap contributors, SRTM · OpenTopoMap (CC-BY-SA)", "creditURL": "https://opentopomap.org/about", "maxZoom": 17, "on": true}
+]
