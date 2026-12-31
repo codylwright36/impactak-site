@@ -6,7 +6,7 @@ permalink: /privacy/
 
 # ImpacTAK Privacy Policy
 
-_Last updated: December 21, 2026_
+Last updated: December 30, 2026
 
 ImpacTAK is made by Vaquero Technologies ("we"). This policy explains what the app does with your information.
 
@@ -59,6 +59,16 @@ Google declares that it does not use any of these five categories for tracking. 
 **Notifications.** If you allow notifications, your team relay keeps this device's Apple push token. When a teammate posts, the relay asks the ImpacTAK push service (run by us on Cloudflare) to show an alert such as "New message from ALPHA2" with the team name. The push service and Apple receive the push token, the team name and that short label, but never message text, voice or locations. The push service does not store tokens or alerts.
 
 **Map layers.** Emergency services, water, fuel, repeater and plate reader layers are downloaded a state at a time from the ImpacTAK content server (run by us). The server receives which state file you download, along with your IP address. It does not receive your location.
+
+**Repeater directories.** When you show repeaters on the map, the app asks myGMRS.com for the listings in that part of the map, in squares about 70 miles across. The Repeater Nation, RepeaterBook and Feedline Labs options are off until you choose them. A key you enter is kept in your device's Keychain and sent only to the service it belongs to. RepeaterBook's website opens inside the app, and ImpacTAK doesn't read what you type there.
+
+**Repeaters you add or report.** If you add a repeater or report a problem with one, the app sends us what you entered: the repeater's call sign, frequency, tone, location, name and notes, and your email address if you choose to give it. We use this only to check the listing and to ask you about it. If we approve a repeater you added, everyone with the Repeater Directory can see it, but never your email address. Email us to have a submission removed.
+
+**Signal map.** If you turn on recording, the app saves where your phone was when your mesh radio heard a signal. The points stay on your device for up to 30 days unless you export or clear them. It uses your location with the screen locked while a mesh radio is connected. It is off until you turn it on.
+
+**Blocking and reporting people.** The list of people you block stays on your device, and nobody is told. A report opens an email for you to check and send, and it includes a message only if you choose to add it.
+
+**Organization licenses.** If your organization gives you a license, activating it sends our license server the license, your device's name or model, and an identifier made for this purpose on your device, so we can count the units in use.
 
 **In-app purchases.** Apple processes purchases and Restore Purchases through the App Store. The app checks with Apple which features you own. We do not receive your name, Apple Account or payment details.
 

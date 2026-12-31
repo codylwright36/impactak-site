@@ -514,7 +514,7 @@ FEATURES = [
 
 PLANS = [
     ("Single feature", "$4.99", "one time", "Any one paid feature, yours for good."),
-    ("Pro monthly", "$3.99", "a month", "Every paid feature, billed monthly."),
-    ("Pro yearly", "$39.99", "a year", "Every paid feature, billed yearly. Best value."),
+    ("Pro monthly", "$3.99", "a month", "Every paid feature, billed monthly. New subscribers get 7 days free."),
+    ("Pro yearly", "$39.99", "a year", "Every paid feature, billed yearly. Best value. New subscribers get 7 days free."),
     ("Lifetime", "$74.99", "once", "Every paid feature, one payment, map packs included."),
 ]
